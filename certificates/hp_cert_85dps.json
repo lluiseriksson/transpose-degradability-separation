@@ -1,0 +1,37 @@
+{
+  "layer": "Layer 2 (85-dps mpmath.iv Directed-Rounding + Explicit Stinespring Channel Audit)",
+  "precision_dps": 85,
+  "stinespring_channel_353": {
+    "dims": [
+      3,
+      5,
+      3
+    ],
+    "degrading_kraus_rank": 15,
+    "isometry_V_error": "8.04305873354e-87",
+    "isometry_KD_error": "8.5767406975e-86",
+    "purification_error": "6.87269642591e-86",
+    "max_channel_identity_error_D_Phi_minus_T_Phic": "2.46195299933e-86"
+  },
+  "spectral_and_capacity_enclosures": {
+    "min_eig_Y_interval": [
+      "0.0007154013171440756855196783",
+      "0.0007154013171440756855196783"
+    ],
+    "B9_24_eig_residual": "2.15890586154e-84",
+    "B9_24_smallest_3_eigs": [
+      "3.12768162861e-86",
+      "2.32864321254e-85",
+      "5.12982214143026117"
+    ],
+    "quantum_capacity_Q_bits_interval": [
+      "0.715234950699034684348618391039",
+      "0.715234950699034684348618391039"
+    ],
+    "universal_degradability_gap_interval": [
+      "0.00331368136199452660732090167164",
+      "0.00331368136199452660732090167164"
+    ],
+    "ccnr_realignment_norm_rho_p": "1.16009669760632875795574"
+  }
+}

@@ -1,0 +1,687 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\DEG}{\mathrm{DEG}}
+\newcommand{\UPB}{\mathrm{UPB}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\sfT}{\mathsf{T}}
+
+\title{\textbf{Transpose Degradability Strictly Beyond Degradability:\\
+Exact Weyl--Heisenberg Separation at $(3,5,3)$, the $(3,4,3)$ UPB No-Go Theorem,\\
+and Tripartite Marginal Geometry}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A quantum channel $\Phi : \cL(A) \to \cL(B)$ with complementary channel $\Phi^c : \cL(A) \to \cL(E)$ is \emph{degradable} if $\Phi^c = \widetilde{\cD} \circ \Phi$ for a quantum channel $\widetilde{\cD} : \cL(B) \to \cL(E)$, and \emph{transpose-degradable} if $\sfT_E \circ \Phi^c = \cD \circ \Phi$ for a quantum channel $\cD : \cL(B) \to \cL(E)$, where $\sfT_E$ is transposition in a fixed basis of $E$. Like ordinary degradability, transpose degradability forces additive coherent information and a single-letter quantum capacity, yet whether any finite-dimensional transpose-degradable channel fails to be ordinarily degradable has remained open since Br\'adler~(2015) and Singh and Datta~(2022) (QIQCOP \texttt{op\_7e7e4a25fef5c994} and \texttt{op\_b315f0d0b6ddbdee}). We resolve the existence question in the affirmative and establish five interlocking structural theorems. First (Theorem~\ref{thm:tripartite}), via Uhlmann's theorem we prove that degradability and transpose degradability are equivalent to membership of the normalized complementary Choi state $\rho_{AE} = J(\Phi^c)/d_A$ in the two compact convex spectrahedra $\cK_{\DEG}(A;E)$ (2-extendable states) and $\cK_{\TD}(A;E)$ (partial-transpose extendable states), with dual support functions satisfying $\mu_{\DEG}(H) = \frac{1}{2}\lambda_{\min}(H_{AE_1}\otimes I_{E_2} + I_{E_1}\otimes H_{AE_2})$ and exact local-filtering invariance on $A$. Second (Theorem~\ref{thm:wh-witness}), for qutrit Weyl-covariant channels we construct explicit $27\times 27$ permutation unitaries $P_{\TD}$ and $P_{\DEG}$ reducing both spectrahedra to $9\times 9$ multiplicity blocks; on the transpose-asymmetric 5-Pauli support $S = \{(0,0),(0,1),(0,2),(1,0),(2,1)\} \subset \bZ_3^2$, the witness family $H_{c_1} = -\frac{c_1}{1+4c_1}P_{0,0} + c_1 P_{0,1} + \sum_{k \notin S} P_k$ satisfies $M_{\DEG}(H_{c_1}) \succeq 0$ for every $c_1 > 0$ via a zero-pivot exact rational $LDL^\dagger$ factorization with seven manifestly positive closed-form pivots, yielding the universal degradability inequality $\sum_{k\notin S} p_k \ge \frac{1}{4}\max\{0, \sqrt{p_{0,0}} - \sqrt{p_{0,1}}\}^2$ for all degradable channels with $d_A = d_E = 3$. Third (Theorem~\ref{thm:separation-353}), for the rational probability vector $p = (\frac{43}{183}, \frac{25}{183}, \frac{37}{183}, \frac{13}{61}, \frac{13}{61})$ on $S$, an explicit two-digit integer $5\times 5$ strictly positive-definite matrix $366\,Y \in M_5(\bZ[i\sqrt{3}])$ certifies that the support-minimal $(3,5,3)$ channel $\Phi_p$ is transpose-degradable, whereas $\Tr(24 H_{1/8}\rho_p) = -11/183 < 0$ proves unconditionally that $\Phi_p$ is not degradable; moreover, $\Phi_p$ has exact single-letter quantum capacity $Q(\Phi_p) = Q^{(1)}(\Phi_p) = H(p) - \log_2 3 \approx 0.715235\text{ bits} > 0$. Fourth (Theorem~\ref{thm:nogo-343}), we prove that every support-minimal $(3,4,3)$ transpose-degradable channel is automatically ordinarily degradable, combining the Chen--{\DJ}okovi\'c UPB classification of rank-4 PPT-entangled two-qutrit states with a new Hodge-duality vanishing lemma on $\bC^3_A \otimes \Lambda^2(\bC^3)$ driven by the rational minor identity $s^2 t^2(r_{11}r_{22}-r_{12}^2) = -r_{11}r_{22}(s^2+t^2+1) < 0$. Fifth (Theorem~\ref{thm:minimality}), $(3,5,3)$ is unconditionally a componentwise-minimal feasible triple in $\bN^3$, achieves the global minimum output dimension $d_B = 5$ and minimum total dimension $d_A + d_B + d_E = 11$ over all finite-dimensional strictly transpose-degradable channels, and lifts via witness-preserving constructions to all $(d_A, d_B, d_E)$ with $d_A, d_E \ge 3$ and $d_A + d_E - 1 \le d_B \le d_A d_E$. All finite algebraic identities over $\bQ(i\sqrt{3})$, Sylvester minors, $LDL^\dagger$ factorizations, and 85-digit explicit Stinespring channel equations are machine-checked in zero-float Python, 85-digit interval arithmetic, and pure-\texttt{Init} Lean~4.36.0 (23 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Determining the quantum capacity $Q(\Phi)$ of a noisy quantum channel $\Phi : \cL(A) \to \cL(B)$ is one of the central problems of quantum information theory. By the Lloyd--Shor--Devetak theorem, $Q(\Phi) = \lim_{n\to\infty}\frac{1}{n}Q^{(1)}(\Phi^{\otimes n})$, where $Q^{(1)}(\Phi) := \max_{\rho_A}[S(\Phi(\rho_A)) - S(\Phi^c(\rho_A))]$ is the single-letter coherent information and $\Phi^c : \cL(A) \to \cL(E)$ is a complementary channel arising from a Stinespring isometry $V : A \to B \otimes E$ via
+\begin{equation}
+\label{eq:stinespring}
+\Phi(X) := \Tr_E(V X V^\dagger), \qquad \Phi^c(X) := \Tr_B(V X V^\dagger).
+\end{equation}
+In general, coherent information is strictly superadditive and $Q(\Phi)$ is intractable to compute. The classical exception is the family of \emph{degradable} channels introduced by Devetak and Shor~\cite{DevetakShor2005} and analyzed structurally by Cubitt, Ruskai, and Smith~\cite{CubittRuskaiSmith2008}: if there exists a completely positive trace-preserving (CPTP) degrading map $\widetilde{\cD} : \cL(B) \to \cL(E)$ satisfying $\Phi^c = \widetilde{\cD} \circ \Phi$, then coherent information is additive and concave in the input state, giving the single-letter formula $Q(\Phi) = Q^{(1)}(\Phi)$.
+
+A natural enlargement of this tractable class was proposed under the name ``conjugate degradability'' by Br\'adler et al.~\cite{BradlerDutilHaydenMadhani2010} and studied systematically by Br\'adler~\cite{Bradler2015} and Sutherland and Gour~\cite{SutherlandGour2016}. As pointed out by Singh and Datta~\cite{SinghDatta2022}, replacing anti-linear complex conjugation by linear matrix transposition $\sfT_E$ in a fixed orthonormal basis of $E$ yields the well-posed linear channel condition of \emph{transpose degradability}: there exists a CPTP map $\cD : \cL(B) \to \cL(E)$ such that
+\begin{equation}
+\label{eq:td-def}
+\sfT_E \circ \Phi^c = \cD \circ \Phi.
+\end{equation}
+Because $\sfT_E$ preserves Hermitian spectra, every transpose-degradable channel retains additive and concave coherent information, so $Q(\Phi) = Q^{(1)}(\Phi)$~\cite{SinghDatta2022}. Moreover, composing~\eqref{eq:td-def} with $\Phi$ forces $\sfT_E \circ \Phi^c$ to be completely positive, which means the Choi operator
+\begin{equation}
+\label{eq:choi-def}
+J(\Phi^c) := \sum_{a,a'=0}^{d_A-1} |a\rangle\langle a'|_A \otimes \Phi^c(|a\rangle\langle a'|)_E
+\end{equation}
+must be positive under partial transpose: $J(\Phi^c)^{T_E} \succeq 0$ (PPT). If $J(\Phi^c)$ were separable, then $\Phi^c$ would be entanglement-breaking and $\Phi$ would be a Hadamard channel, hence ordinarily degradable~\cite{KingMatsumotoNathansonRuskai2007,CubittRuskaiSmith2008}. Consequently, any \emph{strictly transpose-degradable} channel (transpose-degradable yet not ordinarily degradable) must possess a \emph{PPT-entangled} (bound-entangled) complementary Choi operator $J(\Phi^c)$.
+
+Whether any such finite-dimensional channel actually exists was explicitly left open by Br\'adler~\cite{Bradler2015} and Singh and Datta~\cite{SinghDatta2022} (recorded in the QIQCOP Zoo as \texttt{op\_7e7e4a25fef5c994}, \emph{Transpose degradability beyond degradability}), together with the refined problem of classifying all componentwise-minimal support-minimal dimension triples $(d_A, d_B, d_E)$ admitting strict transpose degradability (QIQCOP \texttt{op\_b315f0d0b6ddbdee}). In support-minimal form, where $\supp(\Phi(I_A)) = B$ and $\supp(\Phi^c(I_A)) = E$, one has $d_E = \rank J(\Phi)$ and $d_B = \rank J(\Phi^c)$~\cite{SinghDatta2022}. Since PPT implies separability on $2 \otimes 2$ and $2 \otimes 3$~\cite{Horodecki1996} and any PPT state of rank at most $\max\{d_A, d_E\}$ is separable~\cite{HorodeckiLewenstein2000,KrausCiracKarnasLewenstein2000}, every feasible triple $(d_A, d_B, d_E)$ must satisfy $d_B > \max\{d_A, d_E\}$ and $(d_A, d_E) \notin \{(1,*), (*,1), (2,2), (2,3), (3,2)\}$. In particular, the smallest conceivable triple with $d_A = d_E = 3$ is $(3,4,3)$, followed by $(3,5,3)$.
+
+In this paper, we resolve the existence problem unconditionally and establish the complete geometry of the separation in the two-qutrit regime through five interlocking theorems:
+
+\begin{enumerate}[label=\textbf{(\Roman*)}, leftmargin=*]
+\item \textbf{Tripartite marginal equivalence and dual spectrahedra (Theorem~\ref{thm:tripartite}).} Via Uhlmann's purification theorem, we prove that $\Phi$ is degradable if and only if $\rho_{AE} := J(\Phi^c)/d_A$ belongs to the 2-extendable spectrahedron $\cK_{\DEG}(A;E)$, and transpose-degradable if and only if $\rho_{AE}$ belongs to the partial-transpose extendable spectrahedron $\cK_{\TD}(A;E)$. Both cones are invariant under local unitaries $U_A \otimes U_E$ and invertible local filtering on $A$. Dually, $\min_{\rho \in \cK_{\DEG}}\Tr(H\rho) = \frac{1}{2}\lambda_{\min}(H_{AE_1}\otimes I_{E_2} + I_{E_1}\otimes H_{AE_2})$ admits an exact closed form by $\SWAP_{E_1,E_2}$-symmetrization, whereas $\cK_{\TD}$ breaks this symmetry whenever $H^{T_E} \neq H$. We also prove a partial-transpose symmetry obstruction (Proposition~\ref{prop:reality-obstruction}): any channel whose complementary Choi state satisfies $\rho_{AE}^{T_E} = (I_A \otimes U_E)\rho_{AE}(I_A \otimes U_E^\dagger)$ (including all unfiltered real UPB complements and all channels whose Kraus operators satisfy $K_j^\dagger K_k = K_k^\dagger K_j$ for all $j,k$) is transpose-degradable if and only if it is ordinarily degradable.
+
+\item \textbf{Weyl--Heisenberg commutant reduction and exact analytic witness family (Theorem~\ref{thm:wh-witness}).} For qutrit Weyl-covariant (Bell-diagonal) channels, the tripartite twirls $W_{a,b}\otimes \overline{W_{a,b}} \otimes W_{a,b}$ (for $\cK_{\TD}$) and $W_{a,b}\otimes \overline{W_{a,b}} \otimes \overline{W_{a,b}}$ (for $\cK_{\DEG}$) act as projective representations of $\bZ_3^2$ with nontrivial cocycles $\omega^2$ and $\omega$, decomposing $\bC^{27} \cong \bC^3_{\mathrm{Heis}} \otimes \bC^9_{\mathrm{mult}}$ via explicit permutation unitaries $P_{\TD}$ and $P_{\DEG}$. On the minimal transpose-asymmetric 5-Pauli support $S = \{(0,0),(0,1),(0,2),(1,0),(2,1)\} \subset \bZ_3^2$, the one-parameter Bell-diagonal operator family
+\begin{equation}
+\label{eq:Hc1-intro}
+H_{c_1} := -\frac{c_1}{1+4c_1}\, P_{0,0} + c_1\, P_{0,1} + \sum_{k \notin S} P_k, \qquad c_1 > 0,
+\end{equation}
+satisfies $M_{\DEG}(H_{c_1}) \succeq 0$ identically: its $9\times 9$ multiplicity block $6 B_9(c_1)$ admits a zero-pivot Hermitian $LDL^\dagger$ factorization over $\bQ(i\sqrt{3})(c_1)$ with seven strictly positive closed-form rational pivots $D_0(c_1), \dots, D_6(c_1) > 0$ and exact rank $7$. Optimizing over $c_1 > 0$ yields the universal sharp degradability inequality (Corollary~\ref{cor:quadratic-envelope}): every ordinarily degradable channel $\Phi$ with $d_A = d_E = 3$ (not assumed Weyl-covariant, of arbitrary output dimension $d_B$) satisfies
+\begin{equation}
+\label{eq:quad-envelope-intro}
+\sum_{k \notin S} \langle \Omega_k | \rho_{AE} | \Omega_k \rangle
+\;\ge\; \frac{1}{4}\Bigl(\max\bigl\{0,\; \sqrt{\langle \Omega_{0,0} | \rho_{AE} | \Omega_{0,0} \rangle} - \sqrt{\langle \Omega_{0,1} | \rho_{AE} | \Omega_{0,1} \rangle}\bigr\}\Bigr)^2.
+\end{equation}
+
+\item \textbf{Explicit exact rational $(3,5,3)$ strictly transpose-degradable channel and exact quantum capacity (Theorem~\ref{thm:separation-353}).} For the five rational weights $p = (\frac{43}{183}, \frac{25}{183}, \frac{37}{183}, \frac{13}{61}, \frac{13}{61})$ supported on $S$, the complementary Weyl-covariant channel $\Phi_p : M_3(\bC) \to M_5(\bC)$ is support-minimal with $(d_A, d_B, d_E) = (3,5,3)$. Its transpose degradability is certified by an explicit two-digit integer $5\times 5$ matrix $366\,Y \in M_5(\bZ[i\sqrt{3}])$ whose five leading principal minors are $(86, 1996, 16088, 76368, 126432) > 0$ and which satisfies all nine Weyl--Heisenberg marginal equations identically. Simultaneously, evaluating the integer-scaled witness $24 H_{1/8} = -2 P_{0,0} + 3 P_{0,1} + 24\sum_{k\notin S} P_k$ yields
+\begin{equation}
+\label{eq:farkas-intro}
+\Tr(24 H_{1/8}\, \rho_p) = -2\cdot \frac{43}{183} + 3\cdot \frac{25}{183} = -\frac{11}{183} < 0,
+\end{equation}
+proving unconditionally that $\Phi_p$ is not degradable (with quantitative robustness gap at least $(\sqrt{43}-5)^2/732 \approx 0.003314$). Moreover, by concavity and Weyl covariance of coherent information, $\Phi_p$ achieves exact positive single-letter quantum capacity $Q(\Phi_p) = Q^{(1)}(\Phi_p) = H(p) - \log_2 3 \approx 0.715235\text{ bits}$.
+
+\item \textbf{The $(3,4,3)$ UPB No-Go Theorem (Theorem~\ref{thm:nogo-343}).} Every support-minimal transpose-degradable channel with $(d_A, d_B, d_E) = (3,4,3)$ is automatically ordinarily degradable. Using the Chen--{\DJ}okovi\'c classification of rank-4 PPT-entangled states on $\bC^3\otimes \bC^3$~\cite{ChenDjokovic2013} together with a self-contained real normal form for $3\times 3$ unextendible product bases (UPBs), we reduce any putative $(3,4,3)$ partial-transpose extension to a positive operator supported on the 3-dimensional intersection $\cW_0 = (\ran(P_{\UPB}^\perp)_{AE_1}\otimes \bC^3_{E_2}) \cap (\ran(P_{\UPB}^\perp)_{AE_2}\otimes \bC^3_{E_1})$. Via Hodge duality on $\bC^3_A \otimes \Lambda^2(\bC^3)$, any antisymmetric vector in $\cW_0$ yields a real symmetric positive-definite matrix $R \succ 0$ orthogonalizing non-adjacent pairs of a 5-cycle UPB, forcing the exact rational minor identity $s^2 t^2(r_{11}r_{22} - r_{12}^2) = -r_{11}r_{22}(s^2+t^2+1) < 0$, a contradiction. Hence $\cW_0 \subseteq \bC^3_A \otimes \Sym^2(\bC^3)$, which automatically converts every partial-transpose extension into a 2-symmetric extension.
+
+\item \textbf{Componentwise minimality of $(3,5,3)$, global lower bounds, and higher-dimensional lifting (Theorem~\ref{thm:minimality}).} Combining Theorems~\ref{thm:separation-353} and~\ref{thm:nogo-343} with the Horodecki and low-rank PPT separability theorems proves unconditionally that every triple $(d_A', d_B', d_E') \in \bN^3$ strictly below $(3,5,3)$ is infeasible; thus $(3,5,3)$ is a componentwise-minimal feasible triple for QIQCOP \texttt{op\_b315f0d0b6ddbdee}. Moreover, every support-minimal strictly transpose-degradable channel in any finite dimension must satisfy the global lower bounds $d_B \ge 5$ and $d_A + d_B + d_E \ge 11$, both attained simultaneously at $(3,5,3)$. Explicit witness-preserving lifting constructions extend strict transpose degradability to all triples $(d_A, d_B, d_E)$ with $d_A, d_E \ge 3$ and $d_A + d_E - 1 \le d_B \le d_A d_E$. We also delineate the exact remaining open frontier for \texttt{op\_b315f0d0b6ddbdee}, namely the two incomparable qubit-edge branches $(2, d_B, d_E)$ ($d_E \ge 4$, $d_B \ge 5$) and $(d_A, d_B, 2)$ ($d_A \ge 4$, $d_B \ge 5$).
+\end{enumerate}
+
+\paragraph{Artifact availability and machine verification.}
+All exact rational verifiers, 85-digit interval certifications, explicit Stinespring channel checks, and pure-\texttt{Init} Lean~4.36.0 proofs (23 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}, strictly within \texttt{\{propext, Quot.sound\}}) are publicly archived in the MIT-licensed companion repository \url{https://github.com/lluiseriksson/transpose-degradability-separation} (release tag \texttt{v1.0.0}).
+
+% =============================================================================
+\section{Tripartite Marginal Geometry and Dual Spectrahedra}
+\label{sec:tripartite}
+
+Throughout, $A, B, E$ denote finite-dimensional complex Hilbert spaces of dimensions $d_A, d_B, d_E \ge 1$, with fixed orthonormal computational bases $\{|a\rangle_A\}$, $\{|b\rangle_B\}$, $\{|e\rangle_E\}$, and $\sfT_E$ denotes transposition in the computational basis of $E$. For a linear map $\cN : \cL(A) \to \cL(E)$, its Choi operator is $J(\cN) := \sum_{a,a'} |a\rangle\langle a'|_A \otimes \cN(|a\rangle\langle a'|)_E \in \cL(A \otimes E)$. A quantum channel $\Phi : \cL(A) \to \cL(B)$ with Stinespring isometry $V : A \to B \otimes E$ is \emph{support-minimal} if $\supp(\Phi(I_A)) = B$ and $\supp(\Phi^c(I_A)) = E$; in this case $d_B = \rank J(\Phi^c)$ and $d_E = \rank J(\Phi)$~\cite{SinghDatta2022}.
+
+\begin{definition}[Degradability and PT-Extendability Cones]
+\label{def:cones}
+For finite-dimensional Hilbert spaces $A$ and $E$, with $E_1 \simeq E_2 \simeq E$, define the two compact convex spectrahedra of bipartite density operators on $A \otimes E$:
+\begin{align}
+\cK_{\DEG}(A; E) &:= \bigl\{\rho_{AE} \in \cD(A\otimes E) : \exists\,\sigma_{A E_1 E_2} \succeq 0,\; \Tr_{E_2}\sigma = \Tr_{E_1}\sigma = \rho_{AE}\bigr\}, \\
+\cK_{\TD}(A; E) &:= \bigl\{\rho_{AE} \in \cD(A\otimes E) : \exists\,\tau_{A E_1 E_2} \succeq 0,\; \Tr_{E_2}\tau = \rho_{AE},\; \Tr_{E_1}\tau = \rho_{AE}^{T_E}\bigr\}.
+\end{align}
+\end{definition}
+
+Note that $\cK_{\DEG}(A; E)$ is the classical set of 2-extendable (symmetrically extendable on $E$) bipartite states~\cite{DohertyParriloSpedalieri2004}, whereas $\cK_{\TD}(A; E)$ enforces a partial-transpose relation between the two $AE$-marginals of the tripartite extension $\tau_{A E_1 E_2}$. Every $\rho_{AE} \in \cK_{\TD}(A; E)$ is automatically PPT because $\rho_{AE}^{T_E} = \Tr_{E_1}(\tau) \succeq 0$.
+
+\begin{theorem}[Tripartite Marginal Equivalence and Dual Spectrahedra]
+\label{thm:tripartite}
+Let $\Phi : \cL(A) \to \cL(B)$ be a quantum channel with Stinespring isometry $V : A \to B \otimes E$, complementary channel $\Phi^c(X) = \Tr_B(V X V^\dagger)$, and normalized complementary Choi state $\rho_{AE} := J(\Phi^c)/d_A$.
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Exact marginal equivalence.} $\Phi$ is ordinarily degradable if and only if $\rho_{AE} \in \cK_{\DEG}(A; E)$, and $\Phi$ is transpose-degradable if and only if $\rho_{AE} \in \cK_{\TD}(A; E)$.
+\item \textbf{Local-unitary and $A$-filtering invariance.} Both $\cK_{\DEG}(A; E)$ and $\cK_{\TD}(A; E)$ are invariant under local unitaries $\rho \mapsto (U_A \otimes U_E)\rho(U_A^\dagger \otimes U_E^\dagger)$ and under trace-renormalized invertible local filtering on $A$,
+\[
+\rho \longmapsto \frac{(M_A \otimes I_E)\,\rho\,(M_A^\dagger \otimes I_E)}{\Tr((M_A^\dagger M_A \otimes I_E)\rho)}, \qquad M_A \in \GL(A).
+\]
+In particular, any $\rho_{AE} \in \cK_{\TD}(A; E) \setminus \cK_{\DEG}(A; E)$ with full-rank marginal $\rho_A = \Tr_E(\rho_{AE}) > 0$ induces, via $M_A = (d_A \rho_A)^{-1/2}$, a support-minimal strictly transpose-degradable channel $\Phi : \cL(A) \to \cL(B)$ with $d_B = \rank(\rho_{AE})$ and $d_E = \rank(\Tr_A(\tilde{\rho}_{AE}))$.
+\item \textbf{Dual support functions.} For every Hermitian $H \in \Herm(A \otimes E)$,
+\begin{align}
+\mu_{\DEG}(H) &:= \min_{\rho \in \cK_{\DEG}(A;E)} \Tr(H\rho)
+= \frac{1}{2}\,\lambda_{\min}\bigl(H_{AE_1} \otimes I_{E_2} + I_{E_1} \otimes H_{AE_2}\bigr), \label{eq:mu-deg} \\
+\mu_{\TD}(H) &:= \min_{\rho \in \cK_{\TD}(A;E)} \Tr(H\rho)
+= \max_{X \in \Herm(A\otimes E)} \lambda_{\min}\bigl((H - X)_{AE_1} \otimes I_{E_2} + I_{E_1} \otimes X^{T_E}_{AE_2}\bigr). \label{eq:mu-td}
+\end{align}
+In particular, writing $M_{\DEG}(H) := \frac{1}{2}(H_{AE_1} \otimes I_{E_2} + I_{E_1} \otimes H_{AE_2})$, if $M_{\DEG}(H) \succeq 0$ then $\Tr(H\rho) \ge 0$ for every $\rho \in \cK_{\DEG}(A; E)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $|\Phi^+\rangle_{AA'} := d_A^{-1/2}\sum_{a=0}^{d_A-1} |a\rangle_A |a\rangle_{A'}$ and set $|\Psi_V\rangle_{A B E_1} := (I_A \otimes V_{A'\to B E_1})|\Phi^+\rangle_{AA'}$. Then $\Tr_B(|\Psi_V\rangle\langle\Psi_V|) = J(\Phi^c)/d_A = \rho_{AE_1}$ and $\Tr_{E_1}(|\Psi_V\rangle\langle\Psi_V|) = J(\Phi)/d_A$.
+
+Suppose first that $\cD : \cL(B) \to \cL(E_2)$ is a CPTP map with $\cD \circ \Phi = \sfT_E \circ \Phi^c$. Applying $\id_A \otimes \cD_{B\to E_2} \otimes \id_{E_1}$ to $|\Psi_V\rangle\langle\Psi_V|$ produces a tripartite density operator $\tau_{A E_1 E_2} \succeq 0$ whose marginals are $\Tr_{E_2}(\tau) = \Tr_B(|\Psi_V\rangle\langle\Psi_V|) = \rho_{AE}$ (since $\cD$ is trace-preserving) and $\Tr_{E_1}(\tau) = (\id_A \otimes (\cD \circ \Phi))(|\Phi^+\rangle\langle\Phi^+|) = J(\sfT_E \circ \Phi^c)/d_A = \rho_{AE}^{T_E}$. Thus $\rho_{AE} \in \cK_{\TD}(A; E)$.
+
+Conversely, suppose $\tau_{A E_1 E_2} \succeq 0$ satisfies $\Tr_{E_2}(\tau) = \rho_{AE}$ and $\Tr_{E_1}(\tau) = \rho_{AE}^{T_E}$. Let $|\Omega\rangle_{A E_1 E_2 F}$ purify $\tau_{A E_1 E_2}$ on an ancilla $F$ of dimension $d_F = \rank(\tau)$ (enlarged if necessary so that $d_{E_2} d_F \ge d_B$). Because $\Tr_{E_2 F}(|\Omega\rangle\langle\Omega|) = \rho_{AE} = \Tr_B(|\Psi_V\rangle\langle\Psi_V|)$ and we may replace $B$ by $\supp(\Phi(I_A))$ without loss of generality (since any CPTP map on $\supp(\Phi(I_A))$ extends to $\cL(B)$ by projecting onto $\supp(\Phi(I_A))$ and mapping the orthogonal complement to a fixed state), Uhlmann's purification theorem provides an isometry $K_{\cD} : \supp(\Phi(I_A)) \to E_2 \otimes F$ such that $(I_{AE_1} \otimes K_{\cD})|\Psi_V\rangle = |\Omega\rangle$. Defining the CPTP map $\cD(Y) := \Tr_F(K_{\cD} Y K_{\cD}^\dagger)$ on $\supp(\Phi(I_A))$ (and extending to $\cL(B)$), we obtain
+\[
+J(\cD \circ \Phi)/d_A = \Tr_{E_1 F}\bigl((I_{AE_1} \otimes K_{\cD})|\Psi_V\rangle\langle\Psi_V|(I_{AE_1} \otimes K_{\cD}^\dagger)\bigr)
+= \Tr_{E_1}(\tau) = \rho_{AE}^{T_E} = J(\sfT_E \circ \Phi^c)/d_A,
+\]
+whence $\cD \circ \Phi = \sfT_E \circ \Phi^c$. Replacing $\sfT_E \circ \Phi^c$ and $\rho_{AE}^{T_E}$ by $\Phi^c$ and $\rho_{AE}$ gives the exact same equivalence for $\cK_{\DEG}(A; E)$.
+
+(b) For any unitary $U_A \otimes U_E$, if $\tau$ witnesses $\rho \in \cK_{\TD}(A;E)$, then $\tau' := (U_A \otimes U_E \otimes \overline{U_E})\,\tau\,(U_A^\dagger \otimes U_E^\dagger \otimes U_E^\top) \succeq 0$ satisfies $\Tr_{E_2}(\tau') = (U_A \otimes U_E)\rho(U_A^\dagger \otimes U_E^\dagger) =: \rho'$ and
+\[
+\Tr_{E_1}(\tau') = (U_A \otimes \overline{U_E})\,\rho^{T_E}\,(U_A^\dagger \otimes U_E^\top) = \bigl((U_A \otimes U_E)\rho(U_A^\dagger \otimes U_E^\dagger)\bigr)^{T_E} = (\rho')^{T_E},
+\]
+using $((I \otimes U_E) X (I \otimes U_E^\dagger))^{T_E} = (I \otimes \overline{U_E}) X^{T_E} (I \otimes U_E^\top)$. Similarly, for $M_A \in \GL(A)$, conjugating $\tau$ by $M_A \otimes I_{E_1} \otimes I_{E_2}$ commutes with both $\Tr_{E_1}, \Tr_{E_2}$ and partial transposition $T_E$, preserving $\cK_{\TD}$ and $\cK_{\DEG}$ (and non-membership in $\cK_{\DEG}$, since $M_A$ is invertible). If $\rho_A > 0$, setting $M_A = (d_A \rho_A)^{-1/2}$ yields $\tilde{\rho}_{AE}$ with $\Tr_E(\tilde{\rho}_{AE}) = I_A/d_A$, so $d_A \tilde{\rho}_{AE} = J(\Phi^c)$ for a CPTP map $\Phi^c$ whose minimal Stinespring dilation has output dimension $d_B = \rank(\tilde{\rho}_{AE}) = \rank(\rho_{AE})$.
+
+(c) For $\cK_{\DEG}$, strong SDP duality holds strictly because $\sigma = I_{A E_1 E_2}/(d_A d_E^2)$ is a strictly positive interior point of $\{\sigma \succeq 0 : \Tr(\sigma) = 1,\; \Tr_{E_1}(\sigma) = \Tr_{E_2}(\sigma)\}$. The Lagrangian dual of $\min\{\Tr((H_{AE_1}\otimes I_{E_2})\sigma) : \sigma \succeq 0, \Tr\sigma = 1, \Tr_{E_1}\sigma = \Tr_{E_2}\sigma\}$ is
+\[
+\mu_{\DEG}(H) = \max_{Z \in \Herm(A\otimes E)} \lambda_{\min}\bigl((H - Z)_{AE_1}\otimes I_{E_2} + I_{E_1}\otimes Z_{AE_2}\bigr).
+\]
+Conjugating by the unitary $\SWAP_{E_1, E_2}$ exchanges $Z$ with $H - Z$ while preserving $\lambda_{\min}$. Since $\lambda_{\min}$ is concave on Hermitian matrices, averaging $Z$ with $H - Z$ shows the maximum is attained at $Z = H/2$, proving~\eqref{eq:mu-deg}. The identical Slater interior point $\tau = I_{A E_1 E_2}/(d_A d_E^2)$ satisfies $\Tr_{E_1}(\tau) = (\Tr_{E_2}(\tau))^{T_E}$ and yields~\eqref{eq:mu-td} with dual variable $X = Y^{T_E}$.
+\end{proof}
+
+Theorem~\ref{thm:tripartite} immediately explains why several natural families (including dephasing complementary channels, channels with Hermitian pairwise Kraus products, and unfiltered $3\times 3$ UPB complements) never produce a strict separation:
+
+\begin{proposition}[Partial-Transpose Symmetry Obstruction]
+\label{prop:reality-obstruction}
+Let $\Phi : \cL(A) \to \cL(B)$ be a quantum channel with complementary Choi state $\rho_{AE} = J(\Phi^c)/d_A$.
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item If $\rho_{AE}^{T_E} = (I_A \otimes U_E)\,\rho_{AE}\,(I_A \otimes U_E^\dagger)$ for some unitary $U_E \in U(E)$ (equivalently, $\sfT_E \circ \Phi^c = \operatorname{Ad}_{U_E} \circ \Phi^c$; in particular, whenever $\rho_{AE}^{T_E} = \rho_{AE}$, as holds for every unfiltered real UPB complement $P_{\UPB}^\perp$ and every channel $\Phi(X) = \sum_j K_j X K_j^\dagger$ whose Kraus operators satisfy $K_j^\dagger K_k = K_k^\dagger K_j$ for all $j,k$), then $\Phi$ is transpose-degradable if and only if $\Phi$ is ordinarily degradable.
+\item More generally, if there exists a CPTP map $\Lambda : \cL(E) \to \cL(E)$ such that $\Phi^c = \Lambda \circ \sfT_E \circ \Phi^c$ (equivalently, $\rho_{AE} = (\id_A \otimes \Lambda)(\rho_{AE}^{T_E})$), then transpose degradability of $\Phi$ implies ordinary degradability.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Suppose $\rho_{AE}^{T_E} = (I_A \otimes U_E)\rho_{AE}(I_A \otimes U_E^\dagger)$. If $\tau \succeq 0$ witnesses $\rho_{AE} \in \cK_{\TD}(A; E)$, then $\sigma := (I_A \otimes I_{E_1} \otimes U_E^\dagger)\,\tau\,(I_A \otimes I_{E_1} \otimes U_E) \succeq 0$ satisfies $\Tr_{E_2}(\sigma) = \Tr_{E_2}(\tau) = \rho_{AE}$ and $\Tr_{E_1}(\sigma) = (I_A \otimes U_E^\dagger)\rho_{AE}^{T_E}(I_A \otimes U_E) = \rho_{AE}$, so $\rho_{AE} \in \cK_{\DEG}(A; E)$. Conversely, conjugating $E_2$ by $U_E$ maps any 2-extension $\sigma$ of $\rho_{AE}$ to a partial-transpose extension $\tau$ of $\rho_{AE}$. By Theorem~\ref{thm:tripartite}(a), $\Phi$ is transpose-degradable if and only if it is degradable. For the Kraus criterion, $[J(\Phi^c)]_{(a,j),(a',k)} = \Tr(K_k^\dagger K_j |a\rangle\langle a'|) = (K_k^\dagger K_j)_{a',a}$, so $J(\Phi^c)^{T_E} = J(\Phi^c)$ if and only if $K_j^\dagger K_k = K_k^\dagger K_j$ for all $j,k$.
+
+(b) If $\sfT_E \circ \Phi^c = \cD \circ \Phi$ for a CPTP map $\cD : \cL(B) \to \cL(E)$ and $\Phi^c = \Lambda \circ \sfT_E \circ \Phi^c$ for a CPTP map $\Lambda : \cL(E) \to \cL(E)$, then $\Phi^c = (\Lambda \circ \cD) \circ \Phi$, where $\Lambda \circ \cD$ is CPTP.
+\end{proof}
+
+% =============================================================================
+\section{Weyl--Heisenberg Commutant Reduction and Exact Analytic Witnesses}
+\label{sec:wh-witness}
+
+We now specialize to two qutrits ($d_A = d_E = 3$). Let $\omega := e^{2\pi i/3} = -\frac{1}{2} + \frac{i\sqrt{3}}{2} \in \bQ(i\sqrt{3})$, and define the standard qutrit Weyl--Heisenberg operators on $\bC^3$:
+\begin{equation}
+\label{eq:wh-ops}
+X := \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+Z := \diag(1, \omega, \omega^2), \qquad
+W_{j,k} := X^j Z^k \quad (j, k \in \bZ_3).
+\end{equation}
+They satisfy $X Z = \omega^2 Z X$ and yield the nine orthonormal qutrit Bell states and projectors
+\begin{equation}
+\label{eq:bell-states}
+|\Omega_{j,k}\rangle := (W_{j,k} \otimes I_3)|\Phi^+\rangle = \frac{1}{\sqrt{3}}\sum_{c=0}^2 \omega^{kc}\,|c+j \bmod 3\rangle_A \otimes |c\rangle_E,
+\qquad P_{j,k} := |\Omega_{j,k}\rangle\langle\Omega_{j,k}|.
+\end{equation}
+Under $(W_{a,b}\otimes \overline{W_{a,b}})|\Omega_{j,k}\rangle = \operatorname{vec}(W_{a,b} W_{j,k} W_{a,b}^\dagger)/\sqrt{3} = \omega^{bj - ak}|\Omega_{j,k}\rangle$, every Bell-diagonal state $\rho_p = \sum_{j,k \in \bZ_3} p_{j,k} P_{j,k}$ is invariant under the bipartite Weyl--Heisenberg group $\{W_{a,b}\otimes \overline{W_{a,b}}\}$.
+
+To break phase-space symmetries between a Bell-diagonal state and its partial transpose, we select a 5-element subset $S \subset \bZ_3^2$ that breaks both the transpose involution $(j, k) \mapsto (-j, k)$ (since $W_{j,k}^\top = Z^k (X^j)^\top = Z^k X^{-j} = \omega^{jk} W_{-j, k}$) and the complex-conjugation involution $(j, k) \mapsto (j, -k)$:
+\begin{equation}
+\label{eq:support-S}
+S := \bigl\{(0,0),\; (0,1),\; (0,2),\; (1,0),\; (2,1)\bigr\} \subset \bZ_3^2.
+\end{equation}
+Notice that $(1,0) \in S$ maps under transpose to $(2,0) \notin S$, while $(2,1) \in S$ maps to $(1,1) \notin S$; thus $S$ is a 5-element transpose-asymmetric subset of the qutrit magic simplex~\cite{BaumgartnerHiesmayrNarnhofer2006}.
+
+\begin{theorem}[Weyl--Heisenberg Commutant Reduction and Exact Analytic Witness Family]
+\label{thm:wh-witness}
+Let $S \subset \bZ_3^2$ be the 5-element set~\eqref{eq:support-S}.
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Tripartite $\cK_{\TD}$ commutant reduction.} The tripartite twirl
+\[
+\cT_{\TD}(\tau) := \frac{1}{9}\sum_{a,b \in \bZ_3} \bigl(W_{a,b}\otimes \overline{W_{a,b}} \otimes W_{a,b}\bigr)\,\tau\,\bigl(W_{a,b}\otimes \overline{W_{a,b}} \otimes W_{a,b}\bigr)^\dagger
+\]
+preserves positivity, trace, and the marginal relation $\Tr_{E_1}(\tau) = (\Tr_{E_2}(\tau))^{T_E}$, and projects $\Tr_{E_2}(\tau)$ onto its Bell-diagonal part. Defining the $27\times 27$ permutation unitary $P_{\TD}$ by
+\begin{equation}
+\label{eq:P-td}
+P_{\TD}|a; u, v\rangle := |a + u - v,\; a + 2u - v,\; a + u\rangle \pmod{3} \qquad (a, u, v \in \bZ_3),
+\end{equation}
+a $27\times 27$ operator $\tau$ is $\cT_{\TD}$-invariant if and only if $P_{\TD}^\dagger \tau P_{\TD} = \frac{1}{3} I_3 \otimes M_9$ for a unique $9\times 9$ matrix $M_9$. In the orthonormal Bell-label basis $|e_{j,k}\rangle := \frac{1}{\sqrt{3}}\sum_{v\in \bZ_3} \omega^{-kv}|2j \bmod 3, v\rangle$ of $\bC^9$ (setting $F_9$ to be the $9\times 9$ unitary with columns $|e_{j,k}\rangle$ and $Y_9 := F_9^\dagger M_9 F_9$), a Bell-diagonal state $\rho_p = \sum_{j,k} p_{j,k} P_{j,k}$ lies in $\cK_{\TD}(\bC^3;\bC^3)$ if and only if there exists $Y_9 \succeq 0$ such that
+\begin{equation}
+\label{eq:td-reduced}
+(Y_9)_{(j,k),(j,k)} = p_{j,k} \quad \text{and} \quad \Tr\bigl(G_{j,k}\, Y_9\bigr) = p_{j,k} \qquad \forall\,(j,k) \in \bZ_3^2,
+\end{equation}
+where $G_{j,k} := \frac{1}{3} F_9^\dagger \Tr_{\mathrm{Heis}}\bigl(P_{\TD}^\dagger (I_{E_1} \otimes P_{j,k}^{T_E}) P_{\TD}\bigr) F_9$ satisfies $9 (G_{j,k})_{s,t} \in \{1, \omega, \omega^2\}$ for all $s,t \in \bZ_3^2$. Whenever $\supp(p) \subseteq S$, $Y_9$ restricts to a $5\times 5$ matrix $Y \succeq 0$ on $S$.
+
+\item \textbf{Tripartite $\cK_{\DEG}$ commutant reduction.} Defining the $27\times 27$ permutation unitary $P_{\DEG}$ by
+\begin{equation}
+\label{eq:P-deg}
+P_{\DEG}|a; u, v\rangle := |a + 2u + 2v,\; a + 2v,\; a + 2u\rangle \pmod{3} \qquad (a, u, v \in \bZ_3),
+\end{equation}
+for any Bell-diagonal Hermitian operator $H = \sum_{j,k \in \bZ_3} h_{j,k} P_{j,k}$, the 2-extendability operator $M_{\DEG}(H) = \frac{1}{2}(H_{AE_1}\otimes I_{E_2} + I_{E_1}\otimes H_{AE_2})$ commutes with $W_{a,b}\otimes \overline{W_{a,b}}\otimes \overline{W_{a,b}}$ and block-diagonalizes identically as $P_{\DEG}^\dagger M_{\DEG}(H) P_{\DEG} = I_3 \otimes B_9(H)$, where the $9\times 9$ Hermitian matrix $B_9(H)$ has entries
+\begin{equation}
+\label{eq:B9-formula}
+\bigl(6 B_9(H)\bigr)_{(u,v),(u',v')}
+= \delta_{u,u'}\sum_{k=0}^2 h_{2u\bmod 3,\, k}\,\omega^{2k(v-v')}
++ \delta_{v,v'}\sum_{k=0}^2 h_{2v\bmod 3,\, k}\,\omega^{2k(u-u')}.
+\end{equation}
+
+\item \textbf{Exact analytic witness family.} For every $c_1 > 0$, define the Bell-diagonal operator
+\begin{equation}
+\label{eq:Hc1}
+H_{c_1} := -\frac{c_1}{1 + 4 c_1}\, P_{0,0} + c_1\, P_{0,1} + \sum_{k \notin S} P_k.
+\end{equation}
+Then $6 B_9(H_{c_1})$ admits an exact zero-pivot Hermitian factorization
+\[
+6 B_9(H_{c_1}) = L(c_1)\,\diag\bigl(D_0(c_1), \dots, D_8(c_1)\bigr)\,L(c_1)^\dagger
+\]
+over $\bQ(i\sqrt{3})(c_1)$, with $D_7(c_1) = D_8(c_1) = 0$ and seven strictly positive rational pivots:
+\begin{align}
+D_0(c_1) &= \frac{8 c_1^2}{4c_1 + 1}, &
+D_1(c_1) &= \frac{16 c_1^2 + 52 c_1 + 13}{8(4c_1 + 1)}, \nonumber \\
+D_2(c_1) &= \frac{4(13 c_1^2 + 20 c_1 + 5)}{16 c_1^2 + 52 c_1 + 13}, &
+D_3(c_1) &= \frac{81 c_1^2 + 112 c_1 + 28}{4(13 c_1^2 + 20 c_1 + 5)}, \nonumber \\
+D_4(c_1) &= \frac{60(c_1 + 1)(3c_1 + 1)}{81 c_1^2 + 112 c_1 + 28}, &
+D_5(c_1) &= \frac{3(43 c_1^2 + 52 c_1 + 13)}{20(c_1 + 1)(3c_1 + 1)}, \label{eq:pivots-c1} \\
+D_6(c_1) &= \frac{8(2c_1 + 1)^2}{43 c_1^2 + 52 c_1 + 13}, \nonumber
+\end{align}
+whose telescoping 7-pivot product is $\prod_{m=0}^6 D_m(c_1) = 72 c_1^2(2c_1+1)^2/(4c_1+1)^2 > 0$. Consequently, $M_{\DEG}(H_{c_1}) \succeq 0$ (with exact rank $21 = 3 \times 7$) for every $c_1 > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Set $U_{a,b} := W_{a,b} \otimes \overline{W_{a,b}} \otimes W_{a,b}$. By Theorem~\ref{thm:tripartite}(b), each conjugation $\tau \mapsto U_{a,b}\tau U_{a,b}^\dagger$ preserves $\cK_{\TD}$ and maps $\Tr_{E_2}(\tau)$ to $(W_{a,b}\otimes \overline{W_{a,b}})\Tr_{E_2}(\tau)(W_{a,b}\otimes \overline{W_{a,b}})^\dagger$, whose average over $(a,b)\in \bZ_3^2$ is the Bell-diagonal projection of $\Tr_{E_2}(\tau)$. On the basis $|a; u, v\rangle$ mapped by $P_{\TD}$ to $|a+u-v, a+2u-v, a+u\rangle \pmod{3}$, the generator $U_{1,0} = X\otimes X\otimes X$ shifts $a \mapsto a+1$ while fixing $(u,v)$, and $U_{0,1} = Z\otimes \overline{Z} \otimes Z$ multiplies by $\omega^{(a+u-v)-(a+2u-v)+(a+u)} = \omega^a$, independent of $(u,v)$. Since $X Z = \omega^2 Z X$, the operators $U_{a,b}$ act as an irreducible 3-dimensional Weyl--Heisenberg representation on the $a$-factor tensored with the identity on the 9-dimensional $(u,v)$-factor. By Schur's lemma, the commutant consists precisely of operators $P_{\TD}(\frac{1}{3}I_3 \otimes M_9)P_{\TD}^\dagger$. Computing the $(u,v)$-matrix elements of $P_{\TD}^\dagger (P_{j,k}\otimes I_{E_2}) P_{\TD}$ at fixed $a$ uses $i_A - i_1 \equiv -u \equiv 2u \pmod 3$, $i_2 \equiv a+u$, and $i_1 \equiv a+2u-v$, giving
+\[
+\langle a; u, v | P_{\TD}^\dagger(P_{j,k}\otimes I_{E_2}) P_{\TD} | a; u', v'\rangle
+= \delta_{u, u'}\,\delta_{2u\bmod 3,\, j}\,\frac{1}{3}\,\omega^{k(v' - v)},
+\]
+which is the rank-1 projector $|e_{j,k}\rangle\langle e_{j,k}|$ in the $(u,v)$ space. Hence $\Tr(P_{j,k}\Tr_{E_2}(\tau))$ equals $(F_9^\dagger M_9 F_9)_{(j,k),(j,k)} = (Y_9)_{(j,k),(j,k)}$. For $k \notin S$, $(Y_9)_{k,k} = 0$ with $Y_9 \succeq 0$ forces the entire $k$-th row and column of $Y_9$ to vanish, restricting $Y_9$ to $S$. Finally, computing $\Tr(P_{j,k}(\Tr_{E_1}\tau)^{T_E}) = \Tr((I_{E_1}\otimes P_{j,k}^{T_E})\tau)$ equals $\Tr(G_{j,k} Y_9)$, yielding~\eqref{eq:td-reduced}.
+
+(b) Set $V_{a,b} := W_{a,b}\otimes \overline{W_{a,b}}\otimes \overline{W_{a,b}}$. On $P_{\DEG}|a;u,v\rangle = |a+2u+2v, a+2v, a+2u\rangle$, $V_{1,0}$ shifts $a \mapsto a+1$ and $V_{0,1}$ acts with eigenvalue $\omega^{(a+2u+2v)-(a+2v)-(a+2u)} = \omega^{-a}$ independent of $(u,v)$, giving an irreducible Heisenberg representation on the $a$-factor. Thus $P_{\DEG}^\dagger M_{\DEG}(H) P_{\DEG} = I_3 \otimes B_9(H)$. At $a=0$, we have $i_A - i_1 \equiv 2u \pmod 3$, $i_1 = 2v$, $i_2 = 2u$; hence $H_{AE_1}\otimes I_{E_2}$ preserves $i_2 = 2u$ (forcing $u = u'$) and contributes $\frac{1}{3}\sum_{k=0}^2 h_{2u\bmod 3, k}\omega^{2k(v-v')}$, while $I_{E_1}\otimes H_{AE_2}$ exchanges $u$ and $v$. Averaging the two terms yields~\eqref{eq:B9-formula}.
+
+(c) Performing Hermitian Gaussian elimination without pivoting on $6 B_9(H_{c_1})$ in the lexicographic ordering $(0,0),(0,1),\dots,(2,2)$ of $(u,v) \in \bZ_3^2$ over the rational function field $\bQ(i\sqrt{3})(c_1)$ produces a unit lower-triangular matrix $L(c_1)$ and the nine rational diagonal entries~\eqref{eq:pivots-c1} with exact zeros $D_7(c_1) = D_8(c_1) = 0$ (zero $2\times 2$ trailing Schur complement). Clearing denominators, every entry of the identity $6 B_9(H_{c_1}) = L(c_1)\diag(D(c_1))L(c_1)^\dagger$ is a polynomial of degree at most $6$ in $c_1$; it is verified both symbolically over $\bQ(i\sqrt{3})(c_1)$ and in exact zero-float rational arithmetic at $12 > 6$ distinct positive rational values of $c_1$ (hence identically for all $c_1 > 0$). Because every numerator and denominator polynomial in~\eqref{eq:pivots-c1} has strictly positive integer coefficients, $D_0(c_1),\dots,D_6(c_1) > 0$ for all $c_1 > 0$, proving $B_9(H_{c_1}) \succeq 0$ and hence $M_{\DEG}(H_{c_1}) = P_{\DEG}(I_3 \otimes B_9(H_{c_1}))P_{\DEG}^\dagger \succeq 0$.
+\end{proof}
+
+\begin{corollary}[Universal Sharp Degradability Envelope on $M_3(\bC)$]
+\label{cor:quadratic-envelope}
+Let $\Phi : \cL(\bC^3) \to \cL(B)$ be \emph{any} ordinarily degradable quantum channel with $d_E = 3$ (not assumed Weyl-covariant, of arbitrary output dimension $d_B$), and let $p_k := \langle \Omega_k | \rho_{AE} | \Omega_k \rangle$ ($k \in \bZ_3^2$) be the Bell fidelities of $\rho_{AE} = J(\Phi^c)/3$. Then
+\begin{equation}
+\label{eq:quad-envelope}
+\sum_{k \notin S} p_k \;\ge\; \frac{1}{4}\Bigl(\max\bigl\{0,\; \sqrt{p_{0,0}} - \sqrt{p_{0,1}}\bigr\}\Bigr)^2.
+\end{equation}
+In particular, every ordinarily degradable channel whose complementary Choi state is supported in $\operatorname{span}\{|\Omega_k\rangle : k \in S\}$ must satisfy $p_{0,0} \le p_{0,1}$.
+\end{corollary}
+
+\begin{proof}
+By Theorems~\ref{thm:tripartite}(c) and~\ref{thm:wh-witness}(c), $\Tr(H_{c_1}\rho_{AE}) \ge 0$ for every $c_1 > 0$, i.e.,
+\begin{equation}
+\label{eq:env-step}
+\sum_{k \notin S} p_k \;\ge\; \frac{c_1}{1 + 4 c_1}\,p_{0,0} - c_1\,p_{0,1} \qquad \forall\, c_1 > 0.
+\end{equation}
+If $p_{0,0} \le p_{0,1}$, the bound~\eqref{eq:quad-envelope} is trivial ($\sum_{k\notin S} p_k \ge 0$). If $p_{0,0} > p_{0,1} > 0$, setting $u := \sqrt{p_{0,0}}$, $v := \sqrt{p_{0,1}}$, and choosing $c_1^* := \frac{u - v}{4 v} > 0$ makes $1 + 4 c_1^* = u/v$, so the right-hand side of~\eqref{eq:env-step} equals $c_1^*(v u - v^2) = \frac{1}{4}(u - v)^2$ (and in fact for any $c_1 > 0$, $\frac{1}{4}(u-v)^2 - (\frac{c_1}{1+4c_1}u^2 - c_1 v^2) = \frac{(u - v - 4 c_1 v)^2}{4(1+4c_1)} \ge 0$, proving $c_1^*$ is the exact supremum). If $p_{0,0} > 0$ and $p_{0,1} = 0$, letting $c_1 \to +\infty$ in~\eqref{eq:env-step} gives $\sum_{k\notin S} p_k \ge \frac{1}{4}p_{0,0} = \frac{1}{4}(u - 0)^2$.
+\end{proof}
+
+% =============================================================================
+\section{Exact Rational Separation at \texorpdfstring{$(3,5,3)$}{(3,5,3)} and Exact Quantum Capacity}
+\label{sec:separation-353}
+
+We now present our explicit strictly transpose-degradable channel at $(d_A, d_B, d_E) = (3,5,3)$ and prove its properties in exact $\bQ(i\sqrt{3})$ arithmetic. Ordering the 5-element support $S$ of~\eqref{eq:support-S} as $(k_0, k_1, k_2, k_3, k_4) = ((0,0), (0,1), (0,2), (1,0), (2,1))$, define the rational probability vector
+\begin{equation}
+\label{eq:p-exact}
+p := \left(\frac{43}{183},\; \frac{25}{183},\; \frac{37}{183},\; \frac{13}{61},\; \frac{13}{61}\right),
+\end{equation}
+whose entries sum to $(43 + 25 + 37 + 39 + 39)/183 = 1$. Define the Stinespring isometry $V_p : \bC^3 \to \bC^5 \otimes \bC^3$ by
+\begin{equation}
+\label{eq:V-stine}
+V_p |a\rangle_A := \sum_{b=0}^4 \sqrt{p_b}\, |b\rangle_B \otimes \bigl(W_{k_b}^\top |a\rangle\bigr)_E,
+\end{equation}
+so that the complementary channel is the rank-5 Weyl-covariant qutrit Pauli channel
+\begin{equation}
+\label{eq:Phic-def}
+\Phi_p^c(X) = \sum_{b=0}^4 p_b\, W_{k_b}^\top X (W_{k_b}^\top)^\dagger,
+\end{equation}
+and the primary channel $\Phi_p : M_3(\bC) \to M_5(\bC)$ has matrix entries
+\begin{equation}
+\label{eq:Phi-def}
+\bigl[\Phi_p(X)\bigr]_{b, b'} = \sqrt{p_b p_{b'}}\, \Tr\bigl((W_{k_{b'}}^\top)^\dagger W_{k_b}^\top X\bigr) \qquad (0 \le b, b' \le 4).
+\end{equation}
+Checking the Choi state gives $J(\Phi_p^c) = \sum_{b=0}^4 p_b |v_b\rangle\langle v_b|$ with $(v_b)_{a,e} = (W_{k_b}^\top)_{e,a} = (W_{k_b})_{a,e}$, i.e., $|v_b\rangle = \sqrt{3}\,|\Omega_{k_b}\rangle$, so $\rho_p := J(\Phi_p^c)/3 = \sum_{b=0}^4 p_b P_{k_b}$ matches Section~\ref{sec:wh-witness} identically.
+
+\begin{theorem}[Unconditional Strict Transpose Degradability at $(3,5,3)$ and Exact Capacity]
+\label{thm:separation-353}
+The Weyl-covariant channel $\Phi_p : M_3(\bC) \to M_5(\bC)$ defined by~\eqref{eq:p-exact}--\eqref{eq:Phi-def} has the following properties:
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Support minimality.} We have $\Phi_p(I_3) = 3\diag(p_0, \dots, p_4) > 0$ and $\Phi_p^c(I_3) = I_3 > 0$, so $(d_A, d_B, d_E) = (3,5,3)$ is support-minimal, with $\rank J(\Phi_p) = 3$ and $\rank J(\Phi_p^c) = 5$.
+\item \textbf{Exact transpose degradability.} Let $Y := \frac{1}{366} Y_{\bZ} \in M_5(\bQ(i\sqrt{3}))$, where $Y_{\bZ}$ is the explicit two-digit integer Hermitian matrix (writing $\eta := i\sqrt{3}$):
+\begin{equation}
+\label{eq:YZ-matrix}
+Y_{\bZ} := \begin{pmatrix}
+86 & 48 & 66 & 72 & -36 - 36\eta \\
+48 & 50 & 18 & 45 + 9\eta & -36 - 18\eta \\
+66 & 18 & 74 & 54 - 6\eta & -18 - 30\eta \\
+72 & 45 - 9\eta & 54 + 6\eta & 78 & -36 - 24\eta \\
+-36 + 36\eta & -36 + 18\eta & -18 + 30\eta & -36 + 24\eta & 78
+\end{pmatrix}.
+\end{equation}
+Then $Y_{\bZ}$ is strictly positive definite (its five leading principal minors are $\Delta_1 = 86$, $\Delta_2 = 1996$, $\Delta_3 = 16088$, $\Delta_4 = 76368$, $\Delta_5 = 126432$, all strictly positive; equivalently, its exact $LDL^\dagger$ pivots are $(86, \frac{998}{43}, \frac{4022}{499}, \frac{9546}{2011}, \frac{2634}{1591})$), and $Y$ satisfies all nine Weyl--Heisenberg marginal equations~\eqref{eq:td-reduced} identically. Hence $\tau_p := P_{\TD}(\frac{1}{3}I_3 \otimes F_9 Y_9 F_9^\dagger) P_{\TD}^\dagger \succeq 0$ satisfies $\Tr_{E_2}(\tau_p) = \rho_p$ and $\Tr_{E_1}(\tau_p) = \rho_p^{T_E}$, proving $\Phi_p$ is transpose-degradable (with an explicit CPTP degrading channel $\cD_p : M_5(\bC) \to M_3(\bC)$ of Kraus rank $15$).
+\item \textbf{Strict non-degradability and open-ball robustness.} Evaluating the integer-scaled witness $24 H_{1/8} = -2 P_{0,0} + 3 P_{0,1} + 24\sum_{k\notin S} P_k$ (which satisfies $M_{\DEG}(24 H_{1/8}) \succeq 0$ by Theorem~\ref{thm:wh-witness}(c)) gives
+\begin{equation}
+\label{eq:farkas-353}
+\Tr(24 H_{1/8}\, \rho_p) = -2\cdot\frac{43}{183} + 3\cdot\frac{25}{183} = -\frac{11}{183} < 0.
+\end{equation}
+Therefore $\rho_p \notin \cK_{\DEG}(\bC^3;\bC^3)$ and $\Phi_p$ is \emph{not} ordinarily degradable. Moreover, every channel $\Psi : M_3(\bC) \to \cL(B)$ with $d_E = 3$ whose complementary Choi state lies within trace distance $\|\rho_{\Psi^c} - \rho_p\|_1 < \frac{11}{2379} \approx 0.004624$ (and indeed within the sharper $H_{c_1^*}$ radius $\frac{2\sqrt{43}(\sqrt{43}-5)^2}{915(\sqrt{43}-1)} \approx 0.006256$) remains strictly non-degradable; in particular, an open neighborhood of $p$ inside $\Delta(S)$ where $Y \succ 0$ persists consists of strictly transpose-degradable channels.
+\item \textbf{Exact single-letter quantum capacity.} The quantum capacity of $\Phi_p$ is
+\begin{equation}
+\label{eq:capacity-353}
+Q(\Phi_p) = Q^{(1)}(\Phi_p) = H(p) - \log_2 3 = 0.715234950699034684\ldots\text{ bits} > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By orthogonality of the Weyl--Heisenberg operators, $\Tr((W_{k_{b'}}^\top)^\dagger W_{k_b}^\top) = 3\delta_{b,b'}$, so $\Phi_p(I_3) = 3\diag(p_0,\dots,p_4) > 0$. Similarly $\Phi_p^c(I_3) = \sum_{b=0}^4 p_b I_3 = I_3 > 0$. Since $p_b > 0$ for all $b=0,\dots,4$, $\rank J(\Phi_p^c) = \rank(3\rho_p) = 5$ and $\rank J(\Phi_p) = \rank(\Phi_p^c(I_3)) = 3$.
+
+(b) Symmetry of $Y_{\bZ}$ is immediate by inspection (indeed $Y_{\bZ}$ enjoys the exact conjugate-$\omega^2$ symmetry $(Y_{\bZ})_{k,4} = \omega^2 \overline{(Y_{\bZ})_{k,3}}$ for $k=0,1,2$ and $(Y_{\bZ})_{3,3} = (Y_{\bZ})_{4,4} = 78$). Direct exact arithmetic over $\bQ(i\sqrt{3})$ (machine-checked in Layer~1 and formalized via an integer-cleared rank-5 $LDL^\dagger$ factorization in pure-\texttt{Init} Lean~4.36.0) yields the five leading principal minors $\Delta_1 = 86$, $\Delta_2 = 1996$, $\Delta_3 = 16088$, $\Delta_4 = 76368$, $\Delta_5 = 126432 > 0$. By Sylvester's criterion, $Y = \frac{1}{366}Y_{\bZ} \succ 0$. Substituting $Y_{\bZ}$ into the nine linear equations~\eqref{eq:td-reduced} (each $9 G_{j,k}$ has entries in $\{1, \omega, \omega^2\}$, so $18\Tr(G_{j,k}Y_{\bZ})$ reduces to integer arithmetic in $\bZ[i\sqrt{3}]$) verifies identically that $\Tr(G_{k_b} Y) = p_b$ for all $0 \le b \le 4$ and $\Tr(G_k Y) = 0$ for all $k \notin S$. By Theorem~\ref{thm:wh-witness}(a) and Theorem~\ref{thm:tripartite}(a), $\Phi_p$ is transpose-degradable. Because $\rank(\tau_p) = 3 \rank(Y) = 15$, Uhlmann's construction in Theorem~\ref{thm:tripartite}(a) yields an explicit CPTP transpose-degrading map $\cD_p$ with Kraus rank $15$ (independently verified at 85-digit precision in Layer~2 with $\max_{a,a'}\|\cD_p(\Phi_p(E_{a,a'})) - (\sfT_E \circ \Phi_p^c)(E_{a,a'})\|_F < 2.5 \times 10^{-86}$).
+
+(c) Equation~\eqref{eq:farkas-353} follows directly from $\rho_p = \sum_{b=0}^4 p_b P_{k_b}$ and $P_k P_{k'} = \delta_{k,k'} P_k$. Since $M_{\DEG}(24 H_{1/8}) \succeq 0$ by Theorem~\ref{thm:wh-witness}(c) (the $9\times 9$ block $24 B_9(H_{1/8})$ has exact rational pivots $\frac{1}{3}, \frac{79}{12}, \frac{493}{79}, \frac{2769}{493}, \frac{7920}{923}, \frac{1291}{165}, \frac{3200}{1291}, 0, 0$), Theorem~\ref{thm:tripartite}(c) implies $\Tr(24 H_{1/8}\rho) \ge 0$ for all $\rho \in \cK_{\DEG}(\bC^3;\bC^3)$, so $\rho_p \notin \cK_{\DEG}(\bC^3;\bC^3)$ and $\Phi_p$ is not degradable. For the robustness bound, the eigenvalues of $H_{1/8}$ lie in $[-1/12, 1]$ with spectral span $\lambda_{\max} - \lambda_{\min} = 13/12$. Because $\Tr(\rho_{\Psi^c} - \rho_p) = 0$, shifting $H_{1/8}$ by $\frac{1}{2}(\lambda_{\max} + \lambda_{\min})I$ and applying H\"older's inequality yields $|\Tr(H_{1/8}(\rho_{\Psi^c} - \rho_p))| \le \frac{13}{24}\|\rho_{\Psi^c} - \rho_p\|_1$; since $\Tr(H_{1/8}\rho_p) = -\frac{11}{4392}$, we get $\Tr(H_{1/8}\rho_{\Psi^c}) < 0$ whenever $\|\rho_{\Psi^c} - \rho_p\|_1 < \frac{11/4392}{13/24} = \frac{11}{2379}$. Similarly, for the optimal parameter $c_1^* = \frac{\sqrt{43} - 5}{20} > 0$, we have $\Tr(H_{c_1^*}\rho_p) = -\frac{(\sqrt{43}-5)^2}{732}$ and spectral span $1 + \frac{c_1^*}{1+4c_1^*} = \frac{5(\sqrt{43}-1)}{4\sqrt{43}}$, giving the sharper trace-distance radius $\frac{2\sqrt{43}(\sqrt{43}-5)^2}{915(\sqrt{43}-1)} \approx 0.006256$. Furthermore, since $Y \succ 0$ is strictly positive definite, small perturbations of $Y$ inside the kernel of the homogeneous marginal equations~\eqref{eq:td-reduced} (preserving $\Tr(Y) = 1$) remain strictly positive definite and strictly separated from $\cK_{\DEG}$.
+
+(d) Because $\Phi_p$ is transpose-degradable, $Q(\Phi_p) = Q^{(1)}(\Phi_p) = \max_{\sigma \in \cD(\bC^3)} I_c(\Phi_p, \sigma)$~\cite{SinghDatta2022}. Moreover, $I_c(\Phi_p, \sigma)$ is concave in $\sigma$: letting $U_{\cD} : B \to E' \otimes F$ be a Stinespring isometry of $\cD_p$ and $\omega_{E'F}(\sigma) := U_{\cD}\Phi_p(\sigma)U_{\cD}^\dagger$, the spectral invariance of $\sfT_E$ gives
+\[
+I_c(\Phi_p, \sigma) = S(\Phi_p(\sigma)) - S(\Phi_p^c(\sigma))
+= S(\omega_{E'F}(\sigma)) - S(\omega_{E'}(\sigma)) = S(F | E')_{\omega(\sigma)},
+\]
+which is concave in $\sigma$ by strong subadditivity of von Neumann entropy. For every Weyl unitary $W \in \{W_{a,b}\}_{a,b\in\bZ_3}$, the commutation relations $W_{k_b}^\top W = \theta_b(W) W W_{k_b}^\top$ ($|\theta_b(W)| = 1$) give $\Phi_p^c(W\sigma W^\dagger) = W\Phi_p^c(\sigma)W^\dagger$ and also $\Phi_p(W\sigma W^\dagger) = D_W \Phi_p(\sigma) D_W^\dagger$, where $D_W := \diag(\theta_0(W),\dots,\theta_4(W)) \in U(5)$, so $I_c(\Phi_p, W\sigma W^\dagger) = I_c(\Phi_p, \sigma)$. Averaging over the 9 Weyl unitaries and applying concavity yields
+\[
+I_c(\Phi_p, \sigma) = \frac{1}{9}\sum_{a,b} I_c(\Phi_p, W_{a,b}\sigma W_{a,b}^\dagger)
+\le I_c\!\left(\Phi_p, \frac{1}{9}\sum_{a,b} W_{a,b}\sigma W_{a,b}^\dagger\right)
+= I_c(\Phi_p, I_3/3) = H(p) - \log_2 3,
+\]
+attained at $\sigma = I_3/3$. The 85-digit directed-rounding enclosure in Layer~2 certifies $Q(\Phi_p) \in [0.71523495069903468434, 0.71523495069903468435]$ bits.
+\end{proof}
+
+\begin{remark}[Realignment Entanglement and Interior Positivity]
+\label{rem:ccnr}
+As an independent entanglement check certified in Layer~2, the CCNR realignment norm of $\rho_p$ is $\|R(\rho_p)\|_1 = 1.1600966976\ldots > 1$, directly confirming that $J(\Phi_p^c)$ is PPT-entangled. Notice also that choosing a strictly interior matrix $Y \succ 0$ with two-digit integer entries (rather than a rank-deficient boundary point of the spectrahedron $\cK_{\TD} \cap \Delta(S)$) simultaneously delivers elementary Sylvester certification over $\bZ[i\sqrt{3}]$, zero-pivoting rational $LDL^\dagger$ verification, and open-ball structural stability.
+\end{remark}
+
+% =============================================================================
+\section{The \texorpdfstring{$(3,4,3)$}{(3,4,3)} UPB No-Go Theorem}
+\label{sec:nogo-343}
+
+Having established strict transpose degradability at $(3,5,3)$, we now prove that the unique strictly smaller two-qutrit candidate $(3,4,3)$ is unconditionally impossible. The proof hinges on two structural facts: every rank-4 PPT-entangled two-qutrit state is a locally filtered $3\times 3$ UPB state~\cite{ChenDjokovic2013}, and for every $3\times 3$ UPB the tripartite support intersection $\cW_0$ lies entirely inside the symmetric subspace $\bC^3_A \otimes \Sym^2(\bC^3)$.
+
+\begin{lemma}[Real Normal Form of $3\times 3$ UPBs]
+\label{lem:upb-real}
+Let $\{|a_i\rangle \otimes |b_i\rangle\}_{i=0}^4 \subset \bC^3 \otimes \bC^3$ be any $3\times 3$ unextendible product basis. After relabeling indices and applying a local unitary $U_A \otimes U_E$, every vector $|a_i\rangle, |b_i\rangle$ has real entries, the orthogonality graph of $\{|a_i\rangle\}$ is the 5-cycle $a_i \perp a_{i+1\bmod 5}$, the orthogonality graph of $\{|b_i\rangle\}$ is the complementary 5-cycle $b_i \perp b_{i+2\bmod 5}$, no three of $\{|a_i\rangle\}$ (nor of $\{|b_i\rangle\}$) are coplanar, and up to normalization
+\begin{equation}
+\label{eq:upb-normal}
+a_0 = (1,0,0)^\top,\quad
+a_1 = (0,1,0)^\top,\quad
+a_2 = (1,0,s)^\top,\quad
+a_3 = (-s,-t,1)^\top,\quad
+a_4 = (0,1,t)^\top
+\end{equation}
+for nonzero real parameters $s, t \in \bR \setminus \{0\}$.
+\end{lemma}
+
+\begin{proof}
+It is a classical result of Bennett et al.~\cite{BennettEtAl1999} and DiVincenzo et al.~\cite{DiVincenzoEtAl2003} that any $3\times 3$ UPB has cardinality $5$, with no three of $\{|a_i\rangle\}$ (or of $\{|b_i\rangle\}$) linearly dependent: indeed, if three $|a_i\rangle$ lay in a 2-plane $P \subset \bC^3$, choosing nonzero $x \perp P$ and nonzero $y$ orthogonal to the remaining two $|b_j\rangle$ would produce a product vector $|x\rangle\otimes |y\rangle$ orthogonal to all five UPB states, contradicting unextendability. Consequently, the orthogonality graph of $\{|a_i\rangle\}$ has maximum degree at most $2$ (a vector orthogonal to three others would place those three in a plane) and no isolated edge without leaving a 5-cycle complement; by the classification of 5-vertex graphs whose complement also has maximum degree at most $2$, the two orthogonality graphs are complementary 5-cycles $C_5$ and $\overline{C_5}$~\cite{DiVincenzoEtAl2003}.
+
+Relabeling so that $a_i \perp a_{i+1\bmod 5}$ and $b_i \perp b_{i+2\bmod 5}$, choose an orthonormal basis $(e_1, e_2, e_3)$ of $\bC^3$ with $a_0 = e_1$ and $a_1 = e_2$. Since $a_2 \perp a_1$, we have $a_2 = (\alpha_1, 0, \alpha_3)^\top$; here $\alpha_1 \neq 0$ (else $a_2 \parallel e_3$, forcing $a_3 \in \operatorname{span}(e_1, e_2)$ and making $\{a_0, a_1, a_3\}$ coplanar) and $\alpha_3 \neq 0$ (else $a_2 \parallel a_0$). Rescaling $a_2$ and multiplying $e_3$ by a unit phase makes $a_2 \propto (1, 0, s)^\top$ with $s \in \bR\setminus\{0\}$. Similarly $a_4 \perp a_0$ gives $a_4 = (0, \beta_2, \beta_3)^\top$ with $\beta_2, \beta_3 \neq 0$; absorbing the relative phase of $\beta_2/\beta_3$ into $e_2$ (which preserves $a_1 \propto e_2$ and leaves $e_1, e_3$ unchanged) makes $a_4 \propto (0, 1, t)^\top$ with $t \in \bR\setminus\{0\}$. Finally, $a_3 \perp a_2, a_4$ is uniquely determined up to scalar as the cross product $a_2 \times a_4 = (-s, -t, 1)^\top \in \bR^3$. Applying the identical argument to $\{|b_i\rangle\}$ makes all $|b_i\rangle$ real as well.
+\end{proof}
+
+\begin{lemma}[Hodge-Duality Antisymmetric Vanishing Lemma]
+\label{lem:hodge-vanishing}
+Let $\{|a_i\rangle \otimes |b_i\rangle\}_{i=0}^4 \subset \bR^3 \otimes \bR^3$ be any real $3\times 3$ UPB, let $P_{\UPB}^\perp := I_9 - \sum_{i=0}^4 |a_i b_i\rangle\langle a_i b_i|$, and define the tripartite intersection subspace
+\begin{equation}
+\label{eq:W0-def}
+\cW_0 := \bigl(\ran(P_{\UPB}^\perp)_{AE_1} \otimes \bC^3_{E_2}\bigr)
+\;\cap\;
+\bigl(\ran(P_{\UPB}^\perp)_{AE_2} \otimes \bC^3_{E_1}\bigr)
+\;\subset\; \bC^3_A \otimes \bC^3_{E_1} \otimes \bC^3_{E_2}.
+\end{equation}
+Then $\cW_0 \subseteq \bC^3_A \otimes \Sym^2(\bC^3)$; equivalently, $\SWAP_{E_1, E_2}|\psi\rangle = |\psi\rangle$ for every $|\psi\rangle \in \cW_0$.
+\end{lemma}
+
+\begin{proof}
+Because $P_{\UPB}^\perp$ is real, $\SWAP_{E_1, E_2}$ exchanges the two intersecting subspaces in~\eqref{eq:W0-def} and therefore leaves $\cW_0$ invariant. Decomposing $\cW_0$ into its $+1$ and $-1$ eigenspaces under the involution $\SWAP_{E_1, E_2}$ gives
+\[
+\cW_0 = \bigl(\cW_0 \cap (\bC^3_A \otimes \Sym^2(\bC^3))\bigr)
+\;\oplus\;
+\bigl(\cW_0 \cap (\bC^3_A \otimes \Lambda^2(\bC^3))\bigr).
+\]
+It therefore suffices to prove that $\cW_0 \cap (\bC^3_A \otimes \Lambda^2(\bC^3)) = \{0\}$.
+
+Let $|\psi\rangle \in \cW_0 \cap (\bC^3_A \otimes \Lambda^2(\bC^3))$. Its coordinates $\psi_{p,q,r}$ ($p,q,r \in \{1,2,3\}$) satisfy $\psi_{p,q,r} = -\psi_{p,r,q}$, so by three-dimensional Hodge duality there is a unique matrix $M \in M_3(\bC)$ such that $\psi_{p,q,r} = \sum_{m=1}^3 M_{p,m}\,\varepsilon_{m,q,r}$, where $\varepsilon_{m,q,r}$ is the Levi-Civita symbol. Since $|\psi\rangle \in \ran(P_{\UPB}^\perp)_{AE_1}\otimes \bC^3_{E_2}$ and $a_i, b_i \in \bR^3$, for every $i \in \{0,\dots,4\}$ and every $z \in \bR^3$ we have
+\[
+0 = (\langle a_i| \otimes \langle b_i| \otimes \langle z|)|\psi\rangle
+= \sum_{p,q,r} a_{i,p} b_{i,q} z_r \sum_{m=1}^3 M_{p,m}\varepsilon_{m,q,r}
+= (M^\top a_i)^\top (b_i \times z).
+\]
+Since $\{b_i \times z : z \in \bR^3\} = b_i^\perp \subset \bR^3$, the vector $M^\top a_i \in \bC^3$ must be a complex scalar multiple of $b_i$:
+\begin{equation}
+\label{eq:M-maps-a-to-b}
+M^\top a_i = \lambda_i b_i \qquad \text{for some } \lambda_i \in \bC \quad (i = 0,1,2,3,4).
+\end{equation}
+We rule out every nonzero rank of $L := M^\top$:
+\begin{itemize}[leftmargin=*]
+\item \emph{Case $\rank(L) = 1$:} $\ran(L)$ is a 1-dimensional line. Since no two $b_i$ are parallel, at most one $\lambda_i$ can be nonzero; hence at least four $a_i$ lie in the 2-dimensional plane $\ker(L)$, contradicting that no three $a_i$ are coplanar.
+\item \emph{Case $\rank(L) = 2$:} $\ran(L)$ is a 2-dimensional plane. Since no three $b_i$ are coplanar, at most two $\lambda_i$ can be nonzero; hence at least three $a_i$ lie in the 1-dimensional line $\ker(L)$, contradicting that no two $a_i$ are parallel.
+\item \emph{Case $\rank(L) = 3$:} Then $L \in \GL_3(\bC)$, so $\lambda_i \neq 0$ for all $i$, and $G := L^\dagger L \succ 0$ is Hermitian positive definite. Its real part $R := \operatorname{Re}(G) = \frac{1}{2}(G + \overline{G}) = (r_{jk})_{j,k=1}^3$ is real symmetric positive definite ($R \succ 0$), so $r_{11} > 0$, $r_{22} > 0$, and $r_{11}r_{22} - r_{12}^2 > 0$. For every non-adjacent pair $\{i, i+2\bmod 5\}$, $b_i \perp b_{i+2}$ implies $a_i^\top G a_{i+2} = \overline{\lambda_i}\lambda_{i+2} b_i^\top b_{i+2} = 0$, and since $a_i, a_{i+2} \in \bR^3$, taking real parts gives $a_i^\top R a_{i+2} = 0$. Using the normal form~\eqref{eq:upb-normal} with $s, t \in \bR\setminus\{0\}$, the four equations $a_0^\top R a_2 = a_1^\top R a_4 = a_0^\top R a_3 = a_1^\top R a_3 = 0$ read
+\begin{equation}
+\label{eq:four-R-eqs}
+r_{11} + s r_{13} = 0, \qquad
+r_{22} + t r_{23} = 0, \qquad
+-s r_{11} - t r_{12} + r_{13} = 0, \qquad
+-s r_{12} - t r_{22} + r_{23} = 0.
+\end{equation}
+Multiplying the third equation by $s$ and substituting $s r_{13} = -r_{11}$ yields $s t r_{12} = -(s^2 + 1) r_{11}$. Multiplying the fourth equation by $t$ and substituting $t r_{23} = -r_{22}$ yields $s t r_{12} = -(t^2 + 1) r_{22}$. Multiplying these two expressions for $s t r_{12}$ gives $s^2 t^2 r_{12}^2 = (s^2+1)(t^2+1)r_{11}r_{22}$, and subtracting from $s^2 t^2 r_{11} r_{22}$ produces the exact polynomial identity
+\begin{equation}
+\label{eq:minor-identity}
+s^2 t^2\bigl(r_{11} r_{22} - r_{12}^2\bigr) = -r_{11} r_{22}\bigl(s^2 + t^2 + 1\bigr).
+\end{equation}
+Since $r_{11} > 0$, $r_{22} > 0$, and $s^2 + t^2 + 1 > 0$, the right-hand side of~\eqref{eq:minor-identity} is strictly negative, whereas $s^2 t^2(r_{11} r_{22} - r_{12}^2) > 0$, a contradiction.
+\end{itemize}
+Therefore $M = 0$, hence $|\psi\rangle = 0$ and $\cW_0 \subseteq \bC^3_A \otimes \Sym^2(\bC^3)$.
+\end{proof}
+
+\begin{theorem}[Exact $(3,4,3)$ No-Go Theorem]
+\label{thm:nogo-343}
+Every support-minimal transpose-degradable quantum channel $\Phi : \cL(\bC^3) \to \cL(\bC^4)$ with environment dimension $d_E = 3$ is automatically ordinarily degradable.
+\end{theorem}
+
+\begin{proof}
+Let $\rho_{AE} := J(\Phi^c)/3$ on $\bC^3 \otimes \bC^3$. Support minimality gives $\rank(\rho_{AE}) = d_B = 4$, and transpose degradability gives $\rho_{AE} \in \cK_{\TD}(\bC^3;\bC^3)$, so $\rho_{AE}$ is PPT. If $\rho_{AE}$ is separable, then $\Phi^c$ is entanglement-breaking and $\Phi$ is a Hadamard channel, hence ordinarily degradable~\cite{CubittRuskaiSmith2008}.
+
+Assume therefore that $\rho_{AE}$ is a rank-4 PPT-entangled state on $\bC^3 \otimes \bC^3$. By the classification theorem of Chen and {\DJ}okovi\'c~\cite[Theorem~1]{ChenDjokovic2013}, there exist a $3\times 3$ UPB and invertible operators $M_A, M_E \in \GL_3(\bC)$ such that
+\[
+\rho_{AE} = (M_A \otimes M_E)\, P_{\UPB}^\perp\, (M_A^\dagger \otimes M_E^\dagger).
+\]
+By Lemma~\ref{lem:upb-real}, we may assume (absorbing local unitaries into $M_A, M_E$) that the UPB is real, so $(P_{\UPB}^\perp)^{T_E} = P_{\UPB}^\perp$. By Theorem~\ref{thm:tripartite}(b), both $\cK_{\TD}$ and $\cK_{\DEG}$ are invariant under invertible local filtering on $A$ and local unitaries on $E$; applying $M_A^{-1}$ on $A$ and taking the polar decomposition $M_E = U_E P_E$ ($P_E > 0$ Hermitian positive definite) reduces the problem without loss of generality to
+\[
+\tilde{\rho}_{AE} = (I_A \otimes P_E)\, P_{\UPB}^\perp\, (I_A \otimes P_E) \in \cK_{\TD}(\bC^3;\bC^3)
+\]
+(normalized up to a positive scalar absorbed into $\tau$). Let $\tau_{A E_1 E_2} \succeq 0$ be a partial-transpose extension satisfying $\Tr_{E_2}(\tau) = \tilde{\rho}_{AE}$ and $\Tr_{E_1}(\tau) = \tilde{\rho}_{AE}^{T_E} = (I_A \otimes \overline{P_E})\, P_{\UPB}^\perp\, (I_A \otimes \overline{P_E})$ (note $P_E^\top = \overline{P_E}$ since $P_E = P_E^\dagger$).
+
+Because $\tau \succeq 0$, every vector $|\phi\rangle \in \ran(\tau)$ satisfies $\Tr_{E_2}(|\phi\rangle\langle\phi|) \preceq c\,\tilde{\rho}_{AE}$ and $\Tr_{E_1}(|\phi\rangle\langle\phi|) \preceq c\,\tilde{\rho}_{AE}^{T_E}$ for some $c > 0$, whence
+\[
+\ran(\tau) \;\subseteq\; \bigl(\ran(\tilde{\rho}_{AE})_{AE_1}\otimes \bC^3_{E_2}\bigr) \cap \bigl(\ran(\tilde{\rho}_{AE}^{T_E})_{AE_2}\otimes \bC^3_{E_1}\bigr)
+= (I_A \otimes P_E \otimes \overline{P_E})\,\cW_0.
+\]
+Define the positive semidefinite operator
+\[
+\tau_0 := (I_A \otimes P_E^{-1} \otimes \overline{P_E}^{-1})\,\tau\,(I_A \otimes P_E^{-1} \otimes \overline{P_E}^{-1}) \succeq 0.
+\]
+Then $\ran(\tau_0) \subseteq \cW_0$, and the marginal equation $\Tr_{E_1}(\tau) = (I_A \otimes \overline{P_E})\, P_{\UPB}^\perp\, (I_A \otimes \overline{P_E})$ cancels $(I_A \otimes \overline{P_E})$ on both sides to yield
+\begin{equation}
+\label{eq:tau0-E1}
+\Tr_{E_1}\bigl[(I_A \otimes P_E^2 \otimes I_{E_2})\,\tau_0\bigr] = P_{\UPB}^\perp.
+\end{equation}
+By Lemma~\ref{lem:hodge-vanishing}, $\ran(\tau_0) \subseteq \cW_0 \subseteq \bC^3_A \otimes \Sym^2(\bC^3)$, so $\SWAP_{E_1, E_2}\,\tau_0\,\SWAP_{E_1, E_2} = \tau_0$. Conjugating~\eqref{eq:tau0-E1} by $\SWAP_{E_1, E_2}$ immediately gives
+\begin{equation}
+\label{eq:tau0-E2}
+\Tr_{E_2}\bigl[(I_A \otimes I_{E_1} \otimes P_E^2)\,\tau_0\bigr]
+= \Tr_{E_1}\bigl[(I_A \otimes P_E^2 \otimes I_{E_2})\,\tau_0\bigr]
+= P_{\UPB}^\perp.
+\end{equation}
+Now define $\sigma_{A E_1 E_2} := (I_A \otimes P_E \otimes P_E)\,\tau_0\,(I_A \otimes P_E \otimes P_E) \succeq 0$. By~\eqref{eq:tau0-E1} and~\eqref{eq:tau0-E2},
+\begin{align*}
+\Tr_{E_1}(\sigma) &= (I_A \otimes P_E)\,\Tr_{E_1}\bigl[(I_A \otimes P_E^2 \otimes I_{E_2})\,\tau_0\bigr]\,(I_A \otimes P_E) = \tilde{\rho}_{AE}, \\
+\Tr_{E_2}(\sigma) &= (I_A \otimes P_E)\,\Tr_{E_2}\bigl[(I_A \otimes I_{E_1} \otimes P_E^2)\,\tau_0\bigr]\,(I_A \otimes P_E) = \tilde{\rho}_{AE}.
+\end{align*}
+Thus $\tilde{\rho}_{AE} \in \cK_{\DEG}(\bC^3;\bC^3)$, hence $\rho_{AE} \in \cK_{\DEG}(\bC^3;\bC^3)$, and by Theorem~\ref{thm:tripartite}(a), $\Phi$ is ordinarily degradable.
+\end{proof}
+
+% =============================================================================
+\section{Componentwise Minimality of \texorpdfstring{$(3,5,3)$}{(3,5,3)} and Higher-Dimensional Lifting}
+\label{sec:minimality}
+
+\begin{theorem}[Componentwise Minimality and Support-Minimal Lifting]
+\label{thm:minimality}
+Let $\mathcal{F} \subset \bN^3$ denote the set of dimension triples $(d_A, d_B, d_E)$ admitting a support-minimal strictly transpose-degradable quantum channel.
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Componentwise minimality of $(3,5,3)$ and global lower bounds.} We have $(3,5,3) \in \mathcal{F}$, and no distinct triple $(d_A', d_B', d_E') \in \bN^3$ satisfying $d_A' \le 3$, $d_B' \le 5$, $d_E' \le 3$ belongs to $\mathcal{F}$. Moreover, every feasible triple $(d_A, d_B, d_E) \in \mathcal{F}$ satisfies the global lower bounds
+\begin{equation}
+\label{eq:global-lower-bounds}
+d_B \ge 5 \qquad \text{and} \qquad d_A + d_B + d_E \ge 11,
+\end{equation}
+both attained simultaneously at $(3,5,3)$.
+\item \textbf{Witness-preserving lifting rules.} Suppose $(d_A, d_B, d_E) \in \mathcal{F}$ is witnessed by a state $\rho_0 \in \cK_{\TD}(A_0; E_0)$ with full-rank marginals $\rho_{A_0} > 0$, $\rho_{E_0} > 0$, $\rank(\rho_0) = d_B$, and a witness $H_0 \in \Herm(A_0 \otimes E_0)$ satisfying $M_{\DEG}(H_0) \succeq 0$ and $\Tr(H_0 \rho_0) < 0$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Output-rank lifting:} $(d_A, d_B + 1, d_E) \in \mathcal{F}$ whenever $d_B < d_A d_E$.
+\item \emph{Input-output lifting:} $(d_A + 1, d_B + 1, d_E) \in \mathcal{F}$.
+\item \emph{Environment-output lifting:} $(d_A, d_B + 1, d_E + 1) \in \mathcal{F}$.
+\end{enumerate}
+In particular, starting from $(3,5,3)$ (Theorem~\ref{thm:separation-353}), every triple $(d_A, d_B, d_E)$ with $d_A \ge 3$, $d_E \ge 3$, and $d_A + d_E - 1 \le d_B \le d_A d_E$ lies in $\mathcal{F}$ (including $(3, d_B, 3)$ for all $5 \le d_B \le 9$, and $(d, d+2, d)$ for all $d \ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Membership $(3,5,3) \in \mathcal{F}$ is Theorem~\ref{thm:separation-353}. Let $(a, b, e) \in \bN^3$ satisfy $a \le 3$, $b \le 5$, $e \le 3$, and $(a,b,e) \neq (3,5,3)$. Four exhaustive cases cover all such triples (verified constructively in Lean~4.36.0 as \texttt{triple\_353\_lattice\_minimal}):
+\begin{itemize}[leftmargin=*]
+\item If $a \le 1$ or $e \le 1$, then every state on $\bC^a \otimes \bC^e$ is separable, so no strictly transpose-degradable channel exists.
+\item If $a = 2$ (with $e \le 3$) or $e = 2$ (with $a \le 3$), then every PPT state on $\bC^a \otimes \bC^e$ is separable by the Horodecki theorem~\cite{Horodecki1996}, ruling out strict transpose degradability.
+\item If $a = e = 3$ and $b \le 3$, then $b \le \max\{a, e\}$, so every rank-$b$ PPT state on $\bC^3 \otimes \bC^3$ is separable by the low-rank PPT separability theorem~\cite{HorodeckiLewenstein2000,KrausCiracKarnasLewenstein2000}.
+\item The unique remaining case is $(a,b,e) = (3,4,3)$, which is ruled out by Theorem~\ref{thm:nogo-343}.
+\end{itemize}
+Hence $(3,5,3)$ is unconditionally componentwise minimal in $\mathcal{F}$.
+
+For the global lower bounds~\eqref{eq:global-lower-bounds}, let $(d_A, d_B, d_E) \in \mathcal{F}$ be arbitrary. Because $\rho_{AE}$ is a PPT-entangled state on $\bC^{d_A} \otimes \bC^{d_E}$ with full-rank marginals and $\rank(\rho_{AE}) = d_B$, the low-rank PPT separability theorem~\cite{HorodeckiLewenstein2000} forces $d_B > \max\{d_A, d_E\}$. If $d_B \le 4$, then $\max\{d_A, d_E\} \le 3$, so $(d_A, d_B, d_E)$ lies strictly below $(3,5,3)$, which we have just proved impossible; hence $d_B \ge 5$ unconditionally. Furthermore, the Horodecki separability theorem~\cite{Horodecki1996} requires $d_A, d_E \ge 2$ and $(d_A, d_E) \notin \{(2,2),(2,3),(3,2)\}$, which implies $d_A + d_E \ge 6$ and therefore $d_A + d_B + d_E \ge 11$. Both bounds are attained at $(3,5,3)$.
+
+(b) For (i), since $d_B = \rank(\rho_0) < d_A d_E$ and product vectors span $A_0 \otimes E_0$, there exists a unit product state $|u\rangle_{A_0}\otimes |v\rangle_{E_0} \notin \ran(\rho_0)$. Its trivial partial-transpose extension $|u\rangle\langle u|_{A_0}\otimes |v\rangle\langle v|_{E_1}\otimes |\bar{v}\rangle\langle\bar{v}|_{E_2}$ shows $|uv\rangle\langle uv| \in \cK_{\TD}(A_0; E_0)$. Hence $\rho_\varepsilon := (1-\varepsilon)\rho_0 + \varepsilon |uv\rangle\langle uv| \in \cK_{\TD}(A_0; E_0)$ has $\rank(\rho_\varepsilon) = d_B + 1$, full-rank marginals, and $\Tr(H_0 \rho_\varepsilon) < 0$ for sufficiently small $\varepsilon > 0$. Local filtering on $A_0$ (Theorem~\ref{thm:tripartite}(b)) produces a support-minimal strictly transpose-degradable channel at $(d_A, d_B+1, d_E)$.
+
+For (ii), set $A_1 := A_0 \oplus \bC|*\rangle$ and $\rho_\varepsilon := (1-\varepsilon)\rho_0 \oplus \varepsilon |*\rangle\langle *|\otimes |0\rangle\langle 0|_{E_0} \in \cK_{\TD}(A_1; E_0)$, which has rank $d_B+1$ and full-rank marginals on $A_1$ and $E_0$. Lifting $H_0$ to $H_1 := H_0 \oplus 0 \in \Herm(A_1 \otimes E_0)$ gives $M_{\DEG}(H_1) = M_{\DEG}(H_0) \oplus 0 \succeq 0$ and $\Tr(H_1 \rho_\varepsilon) = (1-\varepsilon)\Tr(H_0 \rho_0) < 0$.
+
+For (iii), set $E_1 := E_0 \oplus \bC|*\rangle$ and $\rho_\varepsilon := (1-\varepsilon)\rho_0 + \varepsilon |0\rangle\langle 0|_{A_0}\otimes |*\rangle\langle *|_{E_1} \in \cK_{\TD}(A_0; E_1)$ (rank $d_B+1$, full-rank marginals). Choose $\alpha \ge -\lambda_{\min}(H_0)$ (for $H_0 = H_{1/8}$, $\lambda_{\min}(H_{1/8}) = -1/12$, so $\alpha = 1$ suffices) and define $H_1 := H_0 \oplus \alpha I_{A_0 \otimes \bC|* \rangle} \in \Herm(A_0 \otimes E_1)$. On $A_0 \otimes E_1 \otimes E_1$, the four diagonal blocks of $M_{\DEG}(H_1)$ are $M_{\DEG}(H_0) \succeq 0$ (on $E_0\otimes E_0$), $\frac{1}{2}(H_0 + \alpha I) \succeq 0$ (on $E_0 \otimes \bC|*\rangle$ and $\bC|*\rangle \otimes E_0$), and $\alpha I \succeq 0$ (on $\bC|*\rangle\otimes \bC|*\rangle$). Hence $M_{\DEG}(H_1) \succeq 0$, while $\Tr(H_1 \rho_\varepsilon) = (1-\varepsilon)\Tr(H_0\rho_0) + \varepsilon\alpha < 0$ for all $0 < \varepsilon < \frac{-\Tr(H_0\rho_0)}{\alpha - \Tr(H_0\rho_0)}$ (for $H_{1/8}$ and $\alpha = 1$, $\varepsilon = 1/1000$ gives exact value $-733/488000 < 0$).
+
+Iterating (ii) $(d_A - 3)$ times and (iii) $(d_E - 3)$ times from $(3,5,3)$ reaches $(d_A, d_A + d_E - 1, d_E) \in \mathcal{F}$, and iterating (i) reaches every $d_B \in [d_A + d_E - 1, d_A d_E]$.
+\end{proof}
+
+\begin{remark}[Remaining Frontier for QIQCOP \texttt{op\_b315f0d0b6ddbdee}]
+\label{rem:frontier}
+Theorem~\ref{thm:minimality}(a) resolves componentwise minimality across the entire $d_A, d_E \ge 3$ quadrant and establishes that $(3,5,3)$ achieves the global minimum output dimension $d_B = 5$ and minimum total dimension $d_A + d_B + d_E = 11$. To complete the full list of all componentwise-minimal triples in $\mathcal{F} \subset \bN^3$, only the two incomparable qubit-edge branches remain open: $(2, d_B, d_E)$ with $d_E \ge 4$, $d_B \ge d_E + 1$, and $(d_A, d_B, 2)$ with $d_A \ge 4$, $d_B \ge d_A + 1$ (where PPT-entangled states first appear on $2 \otimes 4$~\cite{Horodecki1997}).
+\end{remark}
+
+% =============================================================================
+\section{Four-Layer Machine Verification Summary}
+\label{sec:verification}
+
+Every finite algebraic certificate, exact rational matrix identity, high-precision Stinespring verification, and formal Lean proof supporting Theorems~\ref{thm:tripartite}--\ref{thm:minimality} is verified across four independent layers in \url{https://github.com/lluiseriksson/transpose-degradability-separation} (tag \texttt{v1.0.0}):
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llp{5.8cm}l@{}}
+\toprule
+\textbf{Layer} & \textbf{Artifact / Tool} & \textbf{Scope Verified} & \textbf{Status} \\
+\midrule
+1 (AST) & \texttt{src/ast\_audit.py} & Zero-float static audit of verifier & \texttt{AST=(0,0,0)} \\
+1 (Exact) & \texttt{src/verify\_zero\_float.py} & $27{\times}27$ $P_{\TD}, P_{\DEG}$, $12{\times}c_1$ $LDL^\dagger$, $Y_{\bZ}$, Tiles $\cW_0$, lifting & PASS (0 err) \\
+2 (85-dps) & \texttt{src/hp\_certify.py} & Explicit $V_p, K_{\cD}$, $\|\cD_p{\circ}\Phi_p - \sfT_E{\circ}\Phi_p^c\|_F$, $Q(\Phi_p)$ & $< 2.5{\times}10^{-86}$ \\
+2 (Tests) & \texttt{tests/test\_suite.py} & \texttt{pytest -W error} incl.\ pentagon UPBs & 5/5 PASS \\
+3 (Lean 4) & \texttt{lean/} (v4.36.0 pure-\texttt{Init}) & 23 theorems, \texttt{lake build --wfail} & \texttt{\{propext, Quot.sound\}} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the four-layer verification suite. Layer~3 uses zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}.}
+\label{tab:verification}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BaumgartnerHiesmayrNarnhofer2006}
+B.~Baumgartner, B.~C.~Hiesmayr, and H.~Narnhofer,
+\emph{The state space for two qutrits has a phase space structure in its core},
+Phys.\ Rev.\ A \textbf{74} (2006), 032327.
+
+\bibitem{BennettEtAl1999}
+C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin, and B.~M.~Terhal,
+\emph{Unextendible product bases and bound entanglement},
+Phys.\ Rev.\ Lett.\ \textbf{82} (1999), 5385--5388.
+
+\bibitem{BradlerDutilHaydenMadhani2010}
+K.~Br\'adler, N.~Dutil, P.~Hayden, and A.~Muhammad,
+\emph{Conjugate degradability and the quantum capacity of cloning channels},
+J.\ Math.\ Phys.\ \textbf{51} (2010), 072201.
+
+\bibitem{Bradler2015}
+K.~Br\'adler,
+\emph{Coherent information of one-parameter families of positive partial transpose-binding channels},
+J.\ Math.\ Phys.\ \textbf{56} (2015), 082202.
+
+\bibitem{ChenDjokovic2013}
+L.~Chen and D.~\v{Z}.~{\DJ}okovi\'c,
+\emph{Description of rank four entangled states of two qutrits having positive partial transpose},
+J.\ Math.\ Phys.\ \textbf{54} (2013), 022201.
+
+\bibitem{CubittRuskaiSmith2008}
+T.~S.~Cubitt, M.~B.~Ruskai, and G.~Smith,
+\emph{The structure of degradable quantum channels},
+J.\ Math.\ Phys.\ \textbf{49} (2008), 102104.
+
+\bibitem{DevetakShor2005}
+I.~Devetak and P.~W.~Shor,
+\emph{The capacity of a quantum channel for simultaneous transmission of classical and quantum information},
+Commun.\ Math.\ Phys.\ \textbf{256} (2005), 287--303.
+
+\bibitem{DiVincenzoEtAl2003}
+D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin, and B.~M.~Terhal,
+\emph{Unextendible product bases, uncompletable product bases and bound entanglement},
+Commun.\ Math.\ Phys.\ \textbf{238} (2003), 379--410.
+
+\bibitem{DohertyParriloSpedalieri2004}
+A.~C.~Doherty, P.~A.~Parrilo, and F.~M.~Spedalieri,
+\emph{Complete family of separability criteria},
+Phys.\ Rev.\ A \textbf{69} (2004), 022308.
+
+\bibitem{Horodecki1996}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+\emph{Separability of mixed states: necessary and sufficient conditions},
+Phys.\ Lett.\ A \textbf{223} (1996), 1--8.
+
+\bibitem{Horodecki1997}
+P.~Horodecki,
+\emph{Separability criterion and inseparable mixed states with positive partial transposition},
+Phys.\ Lett.\ A \textbf{232} (1997), 333--339.
+
+\bibitem{HorodeckiLewenstein2000}
+P.~Horodecki, M.~Lewenstein, G.~Vidal, and I.~Cirac,
+\emph{Operational criterion and constructive checks for the separability of low-rank density matrices},
+Phys.\ Rev.\ A \textbf{62} (2000), 032310.
+
+\bibitem{KingMatsumotoNathansonRuskai2007}
+C.~King, K.~Matsumoto, M.~Nathanson, and M.~B.~Ruskai,
+\emph{Properties of conjugate channels with applications to additivity and multiplicativity},
+Markov Process.\ Related Fields \textbf{13} (2007), 391--423.
+
+\bibitem{KrausCiracKarnasLewenstein2000}
+B.~Kraus, J.~I.~Cirac, S.~Karnas, and M.~Lewenstein,
+\emph{Separability in $2\times N$ composite quantum systems},
+Phys.\ Rev.\ A \textbf{61} (2000), 062302.
+
+\bibitem{SinghDatta2022}
+S.~Singh and N.~Datta,
+\emph{Detecting positive quantum capacities of quantum channels},
+npj Quantum Inf.\ \textbf{8} (2022), 50 (arXiv:2105.06327).
+
+\bibitem{SutherlandGour2016}
+C.~Sutherland and G.~Gour,
+\emph{Degradable and antidegradable quantum channels with applications to quantum capacity},
+Quantum Inf.\ Comput.\ \textbf{16} (2016), 1152--1170.
+
+\end{thebibliography}
+
+\end{document}

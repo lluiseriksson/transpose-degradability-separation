@@ -1,0 +1,23 @@
+'TransposeDegradability.Z3.normSq_nonneg' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.Z3.normSq_pos_of_ne_zero' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.Z3.rank1_quadForm' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.Z3.rank1_quadForm_re' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.b9z_hermitian' depends on axioms: [propext]
+'TransposeDegradability.b9z_ldl_exact' depends on axioms: [propext]
+'TransposeDegradability.b9z_psd' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.symbolic_pivots_all_pos' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.telescoping_minor_coeff_identity' does not depend on any axioms
+'TransposeDegradability.universal_quadratic_envelope' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.universal_quadratic_envelope_le' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.yz_hermitian' depends on axioms: [propext]
+'TransposeDegradability.yz_trace' depends on axioms: [propext]
+'TransposeDegradability.yz_prob_sum' does not depend on any axioms
+'TransposeDegradability.yz_ldl_exact' depends on axioms: [propext]
+'TransposeDegradability.yz_quad_nonneg' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.yz_quad_pos_of_ne_zero' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.yz_all_9_marginal_identities' depends on axioms: [propext]
+'TransposeDegradability.farkas_strict_separation' does not depend on any axioms
+'TransposeDegradability.lifted_witness_margin_neg' does not depend on any axioms
+'TransposeDegradability.upb_nogo_minor_identity' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.upb_nogo_contradiction' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.triple_353_lattice_minimal' depends on axioms: [propext, Quot.sound]

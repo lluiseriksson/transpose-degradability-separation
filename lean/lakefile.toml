@@ -1,0 +1,6 @@
+name = "transpose-degradability"
+version = "0.1.0"
+defaultTargets = ["TransposeDegradability"]
+
+[[lean_lib]]
+name = "TransposeDegradability"
