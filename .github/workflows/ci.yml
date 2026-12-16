@@ -47,4 +47,4 @@ jobs:
             echo "ERROR: forbidden axiom detected!"
             exit 1
           fi
-          echo "PASS: strictly {propext, Quot.sound} across all 23 theorems."
+          echo "PASS: strictly {propext, Quot.sound} across all 27 theorems."

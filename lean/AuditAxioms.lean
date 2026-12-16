@@ -25,3 +25,7 @@ open TransposeDegradability
 #print axioms upb_nogo_minor_identity
 #print axioms upb_nogo_contradiction
 #print axioms triple_353_lattice_minimal
+#print axioms swap_rank1_core_identities
+#print axioms swap_R_inv_Q_exact
+#print axioms deltaY_surjectivity_all_four
+#print axioms global_bounds_dB5_sum11

@@ -21,3 +21,7 @@
 'TransposeDegradability.upb_nogo_minor_identity' depends on axioms: [propext, Quot.sound]
 'TransposeDegradability.upb_nogo_contradiction' depends on axioms: [propext, Quot.sound]
 'TransposeDegradability.triple_353_lattice_minimal' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.swap_rank1_core_identities' depends on axioms: [propext, Quot.sound]
+'TransposeDegradability.swap_R_inv_Q_exact' does not depend on any axioms
+'TransposeDegradability.deltaY_surjectivity_all_four' depends on axioms: [propext]
+'TransposeDegradability.global_bounds_dB5_sum11' depends on axioms: [propext, Quot.sound]

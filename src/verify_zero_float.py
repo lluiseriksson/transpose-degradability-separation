@@ -645,6 +645,78 @@ def run_verification() -> dict:
     dim_W0_tiles = verify_tiles_upb_W0()
     check(dim_W0_tiles == 3, "Tiles W_0 dim != 3")
 
+    # Verify closed-form G_{j,k} formula against P_td trace across all 729 entries
+    for (j, k) in keys_all:
+        P_jk_pt = pt_E_9(P_bell[(j, k)])
+        I_E1_P = embed_AE2_27(P_jk_pt)
+        T_mat = mat_mul(mat_mul(mat_dagger(P_td), I_E1_P), P_td)
+        trH = mat_zeros(9, 9)
+        for blk in range(3):
+            for r in range(9):
+                for c in range(9):
+                    trH[r][c] = trH[r][c] + T_mat[9 * blk + r][9 * blk + c]
+        G9_raw = mat_mul(mat_mul(mat_dagger(U_tilde), trH), U_tilde)
+        for r, (j1, k1) in enumerate(keys_all):
+            for c, (j2, k2) in enumerate(keys_all):
+                expected = OMEGA_POW[(j * (k2 - k1) + (j1 - j2) * (k - k1 - k2)) % 3]
+                check(G9_raw[r][c] == expected, f"Closed-form G mismatch at {(j,k),(j1,k1),(j2,k2)}")
+
+    # Verify the 4 explicit sparse Hermitian perturbation matrices 2*DeltaY^(m) (surjectivity onto Delta(S))
+    deltaY_specs = [
+        (0, [((0, 1), Q3(3, 1)), ((0, 3), Q3(3, 1)), ((2, 3), Q3(-3, -1))]),
+        (1, [((0, 1), Q3(3, 1)), ((0, 4), Q3(3, 1)), ((2, 3), Q3(-3, 1))]),
+        (2, [((0, 1), Q3(3, 1)), ((0, 3), Q3(0, 2)), ((0, 4), Q3(0, 2))]),
+        (3, [((0, 1), Q3(0, 2)), ((0, 3), Q3(3, 1)), ((0, 4), Q3(3, 1))]),
+    ]
+    for m, entries in deltaY_specs:
+        D2 = mat_zeros(5, 5)
+        D2[m][m] = Q3(2, 0)
+        D2[4][4] = Q3(-2, 0)
+        for (r, c), val in entries:
+            D2[r][c] = val
+            D2[c][r] = val.conj()
+        check(is_hermitian(D2), f"2*DeltaY^({m}) not Hermitian")
+        for (j, k) in keys_all:
+            tr_val = ZERO
+            for r, (j1, k1) in enumerate(S_keys):
+                for c, (j2, k2) in enumerate(S_keys):
+                    g_rc = OMEGA_POW[(j * (k2 - k1) + (j1 - j2) * (k - k1 - k2)) % 3]
+                    tr_val = tr_val + g_rc * D2[c][r]
+            exp_val = Q3(18 if (j, k) == S_keys[m] else (-18 if (j, k) == S_keys[4] else 0), 0)
+            check(tr_val == exp_val, f"DeltaY^({m}) marginal mismatch at {(j,k)}: {tr_val} != {exp_val}")
+
+    # Verify SWAP-block constant Schur complement R * (8X) = 8 Q^H and Q * (8X) = 8 Q R^{-1} Q^H
+    # in the sqrt(2)-free rescaled basis (multiplying index 2 of R and indices 1,2 of P by sqrt(2)):
+    # R_sc = [[4, 0, -2*w], [0, 4, -2], [-w^2, -1, 4]] (diagonal similarity diag(1,1,sqrt(2))^-1 R diag(1,1,sqrt(2)))
+    # Equivalent direct check: R_tilde = [[4, 0, -2*w], [0, 4, -2], [-2*w^2, -2, 8]] (scaling row/col 2 by sqrt(2))
+    # Q_tilde = [[0, 0, 0], [-2*w, 0, -2*w^2], [0, -2, -2]] (scaling rows 1,2 of Q and col 2 of Q by sqrt(2))
+    # X8_tilde = [[0, -6*w^2, -2*w], [0, -2*w, -6], [0, -4*w, -4]]
+    R_tilde = [
+        [Q3(4, 0), ZERO, Q3(-2, 0) * OMEGA],
+        [ZERO, Q3(4, 0), Q3(-2, 0)],
+        [Q3(-2, 0) * OMEGA2, Q3(-2, 0), Q3(8, 0)],
+    ]
+    Q_tilde = [
+        [ZERO, ZERO, ZERO],
+        [Q3(-2, 0) * OMEGA, ZERO, Q3(-2, 0) * OMEGA2],
+        [ZERO, Q3(-2, 0), Q3(-2, 0)],
+    ]
+    X8_tilde = [
+        [ZERO, Q3(-6, 0) * OMEGA2, Q3(-2, 0) * OMEGA],
+        [ZERO, Q3(-2, 0) * OMEGA, Q3(-6, 0)],
+        [ZERO, Q3(-4, 0) * OMEGA, Q3(-4, 0)],
+    ]
+    QH8 = [[Q3(8, 0) * Q_tilde[j][i].conj() for j in range(3)] for i in range(3)]
+    check(mat_eq(mat_mul(R_tilde, X8_tilde), QH8), "SWAP-block R*(8X) != 8*Q^H")
+    QX8 = mat_mul(Q_tilde, X8_tilde)
+    # Since rows 1,2 of Q were scaled by sqrt(2), Q_tilde * X8_tilde = 16 * Q R^{-1} Q^H!
+    expected_16QRQ = [
+        [ZERO, ZERO, ZERO],
+        [ZERO, Q3(20, 0), Q3(12, 0) * OMEGA2],
+        [ZERO, Q3(12, 0) * OMEGA, Q3(20, 0)],
+    ]
+    check(mat_eq(QX8, expected_16QRQ), "SWAP-block 16*Q*R^{-1}*Q^H mismatch")
+
     # Theorem 5: exact lifting witness margin
     eps = Fraction(1, 1000)
     lifted_val = (1 - eps) * Fraction(-11, 4392) + eps
@@ -672,6 +744,9 @@ def run_verification() -> dict:
             "marginal_E2_exact_match": True,
             "marginal_E1_PT_exact_match": True,
             "marginals_maximally_mixed": True,
+            "closed_form_G_729_exact": True,
+            "deltaY_4_surjectivity_exact": True,
+            "swap_block_schur_exact": True,
         },
         "theorem4_nogo_343": {
             "polynomial_minor_identity_verified": True,

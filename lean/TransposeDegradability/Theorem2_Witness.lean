@@ -281,4 +281,137 @@ theorem universal_quadratic_envelope_le (u v a b : Int) :
     sq_nonneg (b * (u - v) - 4 * a * v)
   omega
 
+/-- Universal SWAP-block Schur-complement rank-1 identities over Z[i*sqrt(3)] for all c1 = a/b > 0:
+    setting z_red = 2*b*(4a+b)*z / a = -(4a+3b) + (4a+b)*i*sqrt(3), we prove identically:
+    (1) |z_red|^2 = 4*(4a)^2 + 12*b*(4a+b)   (i.e. |z|^2 = x*(x + 3/4)),
+    (2) 16*a*z_red - 12*b*(4a+b)*(2*w^2) = 2*(conj z_red)^2  (i.e. x*(z - 3/4*w^2) = conj(z)^2),
+    (3) all three leading principal minor numerators of A_anti are strictly positive for a,b > 0. -/
+theorem swap_rank1_core_identities (a b : Int) (ha : 0 < a) (hb : 0 < b) :
+    let z_red : Z3 := ⟨-(4 * a + 3 * b), 4 * a + b⟩
+    let twoW2 : Z3 := ⟨-1, -1⟩
+    z_red.normSq = 16 * (4 * a * a) + 12 * (b * (4 * a + b)) ∧
+    smul (16 * a) z_red - smul (12 * b * (4 * a + b)) twoW2 = smul 2 (z_red.conj * z_red.conj) ∧
+    0 < 2 * (2 * a * a + 4 * a * b + b * b) ∧
+    0 < 13 * a * a + 16 * a * b + 4 * b * b ∧
+    0 < 12 * (2 * a + b) * (2 * a + b) := by
+  intro z_red twoW2
+  have ha2 : 0 < a * a := Int.mul_pos ha ha
+  have hab : 0 < a * b := Int.mul_pos ha hb
+  have hb2 : 0 < b * b := Int.mul_pos hb hb
+  have h2ab : 0 < 2 * a + b := by omega
+  have hsq_pos : 0 < (2 * a + b) * (2 * a + b) := Int.mul_pos h2ab h2ab
+  have he_a : (4 * a + 3 * b) * (4 * a + 3 * b) = 16 * (a * a) + 24 * (a * b) + 9 * (b * b) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    have e1 : (4 * a) * (4 * a) = 16 * (a * a) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc a 4 a, Int.mul_comm a 4, Int.mul_assoc, ← Int.mul_assoc]; omega
+    have e2 : (4 * a) * (3 * b) = 12 * (a * b) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc a 3 b, Int.mul_comm a 3, Int.mul_assoc, ← Int.mul_assoc]; omega
+    have e3 : (3 * b) * (4 * a) = 12 * (a * b) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc b 4 a, Int.mul_comm b 4, Int.mul_assoc, ← Int.mul_assoc, Int.mul_comm b a]; omega
+    have e4 : (3 * b) * (3 * b) = 9 * (b * b) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc b 3 b, Int.mul_comm b 3, Int.mul_assoc, ← Int.mul_assoc]; omega
+    omega
+  have he_b : (4 * a + b) * (4 * a + b) = 16 * (a * a) + 8 * (a * b) + b * b := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    have e1 : (4 * a) * (4 * a) = 16 * (a * a) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc a 4 a, Int.mul_comm a 4, Int.mul_assoc, ← Int.mul_assoc]; omega
+    have e2 : (4 * a) * b = 4 * (a * b) := Int.mul_assoc 4 a b
+    have e3 : b * (4 * a) = 4 * (a * b) := by rw [Int.mul_comm b (4 * a), Int.mul_assoc]
+    omega
+  have he_c : (4 * a + 3 * b) * (4 * a + b) = 16 * (a * a) + 16 * (a * b) + 3 * (b * b) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    have e1 : (4 * a) * (4 * a) = 16 * (a * a) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc a 4 a, Int.mul_comm a 4, Int.mul_assoc, ← Int.mul_assoc]; omega
+    have e2 : (4 * a) * b = 4 * (a * b) := Int.mul_assoc 4 a b
+    have e3 : (3 * b) * (4 * a) = 12 * (a * b) := by
+      rw [Int.mul_assoc, ← Int.mul_assoc b 4 a, Int.mul_comm b 4, Int.mul_assoc, ← Int.mul_assoc, Int.mul_comm b a]; omega
+    have e4 : (3 * b) * b = 3 * (b * b) := Int.mul_assoc 3 b b
+    omega
+  have he_d : b * (4 * a + b) = 4 * (a * b) + b * b := by
+    rw [Int.mul_add, Int.mul_comm b (4 * a), Int.mul_assoc]
+  have he_e : a * (4 * a + 3 * b) = 4 * (a * a) + 3 * (a * b) := by
+    rw [Int.mul_add]
+    have e1 : a * (4 * a) = 4 * (a * a) := by rw [← Int.mul_assoc, Int.mul_comm a 4, Int.mul_assoc]
+    have e2 : a * (3 * b) = 3 * (a * b) := by rw [← Int.mul_assoc, Int.mul_comm a 3, Int.mul_assoc]
+    omega
+  have he_f : a * (4 * a + b) = 4 * (a * a) + a * b := by
+    rw [Int.mul_add]
+    have e1 : a * (4 * a) = 4 * (a * a) := by rw [← Int.mul_assoc, Int.mul_comm a 4, Int.mul_assoc]
+    omega
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · dsimp only [z_red, Z3.normSq]
+    rw [Int.neg_mul_neg, he_a, he_b, he_d]
+    have : 4 * a * a = 4 * (a * a) := Int.mul_assoc 4 a a
+    omega
+  · dsimp only [z_red, twoW2, smul, Z3.conj, HSub.hSub, Sub.sub, Z3.sub, HMul.hMul, Mul.mul, Z3.mul]
+    have hre : (16 * a) * (-(4 * a + 3 * b)) - (12 * b * (4 * a + b)) * (-1)
+        = 2 * ((-(4 * a + 3 * b)) * (-(4 * a + 3 * b)) - 3 * ((-(4 * a + b)) * (-(4 * a + b)))) := by
+      rw [Int.mul_neg, Int.mul_neg, Int.mul_one, Int.neg_mul_neg, Int.neg_mul_neg,
+          Int.mul_assoc 16 a, Int.mul_assoc 12 b, he_e, he_d, he_a, he_b]
+      omega
+    have him : (16 * a) * (4 * a + b) - (12 * b * (4 * a + b)) * (-1)
+        = 2 * ((-(4 * a + 3 * b)) * (-(4 * a + b)) + (-(4 * a + b)) * (-(4 * a + 3 * b))) := by
+      rw [Int.mul_neg, Int.mul_one, Int.neg_mul_neg, Int.neg_mul_neg,
+          Int.mul_assoc 16 a, Int.mul_assoc 12 b, he_f, he_d,
+          Int.mul_comm (4 * a + b) (4 * a + 3 * b), he_c]
+      omega
+    have hre' : (16 * a) * (-(4 * a + 3 * b)) - (12 * b * (4 * a + b)) * (-1) = 2 * ((-(4 * a + 3 * b)) * (-(4 * a + 3 * b)) - 3 * (-(4 * a + b)) * (-(4 * a + b))) := by rw [Int.mul_assoc 3]; exact hre
+    exact congr (congrArg Z3.mk hre') him
+  · have : 2 * a * a = 2 * (a * a) := Int.mul_assoc 2 a a
+    have : 4 * a * b = 4 * (a * b) := Int.mul_assoc 4 a b
+    omega
+  · have : 13 * a * a = 13 * (a * a) := Int.mul_assoc 13 a a
+    have : 16 * a * b = 16 * (a * b) := Int.mul_assoc 16 a b
+    have : 4 * b * b = 4 * (b * b) := Int.mul_assoc 4 b b
+    omega
+  · have : 12 * (2 * a + b) * (2 * a + b) = 12 * ((2 * a + b) * (2 * a + b)) := Int.mul_assoc _ _ _
+    omega
+
+/-- Exact SWAP-block constant Schur-complement matrix identities over Z[i*sqrt(3)]:
+    R_tilde * X8_tilde = 8 * Q_tilde^H  and  Q_tilde * X8_tilde = 16 * Q * R^{-1} * Q^H
+    (clearing the factor 2 in omega = (-1 + i*sqrt(3))/2). -/
+def mat3Mul (A B : Fin 3 → Fin 3 → Z3) (i j : Fin 3) : Z3 :=
+  A i ⟨0, by decide⟩ * B ⟨0, by decide⟩ j +
+  A i ⟨1, by decide⟩ * B ⟨1, by decide⟩ j +
+  A i ⟨2, by decide⟩ * B ⟨2, by decide⟩ j
+
+def R2_tilde : Fin 3 → Fin 3 → Z3
+  | ⟨0, _⟩, ⟨0, _⟩ => ⟨8, 0⟩
+  | ⟨0, _⟩, ⟨2, _⟩ => ⟨2, -2⟩   -- -2*(2*w) = -2*(-1+eta) = 2 - 2*eta
+  | ⟨1, _⟩, ⟨1, _⟩ => ⟨8, 0⟩
+  | ⟨1, _⟩, ⟨2, _⟩ => ⟨-4, 0⟩
+  | ⟨2, _⟩, ⟨0, _⟩ => ⟨2, 2⟩    -- -2*(2*w^2) = 2 + 2*eta
+  | ⟨2, _⟩, ⟨1, _⟩ => ⟨-4, 0⟩
+  | ⟨2, _⟩, ⟨2, _⟩ => ⟨16, 0⟩
+  | _, _ => Z3.zero
+
+def Q2_tilde : Fin 3 → Fin 3 → Z3
+  | ⟨1, _⟩, ⟨0, _⟩ => ⟨2, -2⟩   -- -2*(2*w)
+  | ⟨1, _⟩, ⟨2, _⟩ => ⟨2, 2⟩    -- -2*(2*w^2)
+  | ⟨2, _⟩, ⟨1, _⟩ => ⟨-4, 0⟩
+  | ⟨2, _⟩, ⟨2, _⟩ => ⟨-4, 0⟩
+  | _, _ => Z3.zero
+
+def X16_tilde : Fin 3 → Fin 3 → Z3
+  | ⟨0, _⟩, ⟨1, _⟩ => ⟨6, 6⟩    -- -6*(2*w^2)
+  | ⟨0, _⟩, ⟨2, _⟩ => ⟨2, -2⟩   -- -2*(2*w)
+  | ⟨1, _⟩, ⟨1, _⟩ => ⟨2, -2⟩   -- -2*(2*w)
+  | ⟨1, _⟩, ⟨2, _⟩ => ⟨-12, 0⟩
+  | ⟨2, _⟩, ⟨1, _⟩ => ⟨4, -4⟩   -- -4*(2*w)
+  | ⟨2, _⟩, ⟨2, _⟩ => ⟨-8, 0⟩
+  | _, _ => Z3.zero
+
+def QRQ_64 : Fin 3 → Fin 3 → Z3
+  | ⟨1, _⟩, ⟨1, _⟩ => ⟨80, 0⟩    -- 4 * 20
+  | ⟨1, _⟩, ⟨2, _⟩ => ⟨-24, -24⟩ -- 4 * 12 * w^2 = 24 * (-1 - eta)
+  | ⟨2, _⟩, ⟨1, _⟩ => ⟨-24, 24⟩  -- 4 * 12 * w   = 24 * (-1 + eta)
+  | ⟨2, _⟩, ⟨2, _⟩ => ⟨80, 0⟩
+  | _, _ => Z3.zero
+
+theorem swap_R_inv_Q_exact :
+    (∀ i j : Fin 3, mat3Mul R2_tilde X16_tilde i j = smul 16 (Q2_tilde j i).conj) ∧
+    (∀ i j : Fin 3, mat3Mul Q2_tilde X16_tilde i j = QRQ_64 i j) := by
+  decide
+
 end TransposeDegradability
+

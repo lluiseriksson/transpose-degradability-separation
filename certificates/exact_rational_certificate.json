@@ -92,7 +92,10 @@
     "farkas_H18_value": "-11/4392",
     "marginal_E2_exact_match": true,
     "marginal_E1_PT_exact_match": true,
-    "marginals_maximally_mixed": true
+    "marginals_maximally_mixed": true,
+    "closed_form_G_729_exact": true,
+    "deltaY_4_surjectivity_exact": true,
+    "swap_block_schur_exact": true
   },
   "theorem4_nogo_343": {
     "polynomial_minor_identity_verified": true,

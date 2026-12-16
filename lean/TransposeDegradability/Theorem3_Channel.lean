@@ -443,4 +443,57 @@ theorem farkas_strict_separation : (-2 : Int) * 43 + 3 * 25 = -11 ∧ (-11 : Int
 theorem lifted_witness_margin_neg : (999 : Int) * (-11) + 4392 = -6597 ∧ (-6597 : Int) < 0 := by
   decide
 
+/-- Four explicit 3-entry sparse Hermitian perturbation matrices 2*DeltaY^(m) (m=0..3)
+    certifying surjectivity onto the 4D tangent space of Delta(S) around p. -/
+def trTwoGMat (gexp : Fin 5 → Fin 5 → Nat) (M : Fin 5 → Fin 5 → Z3) : Z3 :=
+  sumFin fun i : Fin 5 => sumFin fun j : Fin 5 => twoOmegaPow (gexp i j) * M j i
+
+def DY0 : Fin 5 → Fin 5 → Z3
+  | ⟨0, _⟩, ⟨0, _⟩ => ⟨2, 0⟩ | ⟨4, _⟩, ⟨4, _⟩ => ⟨-2, 0⟩
+  | ⟨0, _⟩, ⟨1, _⟩ => ⟨3, 1⟩ | ⟨1, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | ⟨0, _⟩, ⟨3, _⟩ => ⟨3, 1⟩ | ⟨3, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | ⟨2, _⟩, ⟨3, _⟩ => ⟨-3, -1⟩ | ⟨3, _⟩, ⟨2, _⟩ => ⟨-3, 1⟩
+  | _, _ => Z3.zero
+
+def DY1 : Fin 5 → Fin 5 → Z3
+  | ⟨1, _⟩, ⟨1, _⟩ => ⟨2, 0⟩ | ⟨4, _⟩, ⟨4, _⟩ => ⟨-2, 0⟩
+  | ⟨0, _⟩, ⟨1, _⟩ => ⟨3, 1⟩ | ⟨1, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | ⟨0, _⟩, ⟨4, _⟩ => ⟨3, 1⟩ | ⟨4, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | ⟨2, _⟩, ⟨3, _⟩ => ⟨-3, 1⟩ | ⟨3, _⟩, ⟨2, _⟩ => ⟨-3, -1⟩
+  | _, _ => Z3.zero
+
+def DY2 : Fin 5 → Fin 5 → Z3
+  | ⟨2, _⟩, ⟨2, _⟩ => ⟨2, 0⟩ | ⟨4, _⟩, ⟨4, _⟩ => ⟨-2, 0⟩
+  | ⟨0, _⟩, ⟨1, _⟩ => ⟨3, 1⟩ | ⟨1, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | ⟨0, _⟩, ⟨3, _⟩ => ⟨0, 2⟩ | ⟨3, _⟩, ⟨0, _⟩ => ⟨0, -2⟩
+  | ⟨0, _⟩, ⟨4, _⟩ => ⟨0, 2⟩ | ⟨4, _⟩, ⟨0, _⟩ => ⟨0, -2⟩
+  | _, _ => Z3.zero
+
+def DY3 : Fin 5 → Fin 5 → Z3
+  | ⟨3, _⟩, ⟨3, _⟩ => ⟨2, 0⟩ | ⟨4, _⟩, ⟨4, _⟩ => ⟨-2, 0⟩
+  | ⟨0, _⟩, ⟨1, _⟩ => ⟨0, 2⟩ | ⟨1, _⟩, ⟨0, _⟩ => ⟨0, -2⟩
+  | ⟨0, _⟩, ⟨3, _⟩ => ⟨3, 1⟩ | ⟨3, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | ⟨0, _⟩, ⟨4, _⟩ => ⟨3, 1⟩ | ⟨4, _⟩, ⟨0, _⟩ => ⟨3, -1⟩
+  | _, _ => Z3.zero
+
+def checkDY (M : Fin 5 → Fin 5 → Z3) : Bool :=
+  (trTwoGMat Gexp_0_0 M == smul 18 (M ⟨0, by decide⟩ ⟨0, by decide⟩)) &&
+  (trTwoGMat Gexp_0_1 M == smul 18 (M ⟨1, by decide⟩ ⟨1, by decide⟩)) &&
+  (trTwoGMat Gexp_0_2 M == smul 18 (M ⟨2, by decide⟩ ⟨2, by decide⟩)) &&
+  (trTwoGMat Gexp_1_0 M == smul 18 (M ⟨3, by decide⟩ ⟨3, by decide⟩)) &&
+  (trTwoGMat Gexp_2_1 M == smul 18 (M ⟨4, by decide⟩ ⟨4, by decide⟩)) &&
+  (trTwoGMat Gexp_1_1 M == Z3.zero) &&
+  (trTwoGMat Gexp_1_2 M == Z3.zero) &&
+  (trTwoGMat Gexp_2_0 M == Z3.zero) &&
+  (trTwoGMat Gexp_2_2 M == Z3.zero)
+
+theorem deltaY_surjectivity_all_four :
+    (∀ i j : Fin 5, DY0 i j = (DY0 j i).conj) ∧
+    (∀ i j : Fin 5, DY1 i j = (DY1 j i).conj) ∧
+    (∀ i j : Fin 5, DY2 i j = (DY2 j i).conj) ∧
+    (∀ i j : Fin 5, DY3 i j = (DY3 j i).conj) ∧
+    checkDY DY0 = true ∧ checkDY DY1 = true ∧ checkDY DY2 = true ∧ checkDY DY3 = true := by
+  decide
+
 end TransposeDegradability
+

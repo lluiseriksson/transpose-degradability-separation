@@ -104,4 +104,46 @@ theorem triple_353_lattice_minimal (a b e : Nat)
     exfalso
     exact hne ⟨by omega, by omega, by omega⟩
 
+/-- Combinatorial global lower bounds: any dimension triple (a, b, e) escaping the
+    Horodecki (a<=1, e<=1, 2x2, 2x3, 3x2), HLVC (b <= max(a,e)), and (3,4,3) no-go
+    exclusions necessarily satisfies b >= 5 and a + b + e >= 11. -/
+theorem global_bounds_dB5_sum11 (a b e : Nat)
+    (ha1 : ¬(a ≤ 1)) (he1 : ¬(e ≤ 1))
+    (h23 : ¬(a = 2 ∧ e ≤ 3)) (h32 : ¬(a ≤ 3 ∧ e = 2))
+    (hba : ¬(b ≤ a)) (hbe : ¬(b ≤ e))
+    (h343 : ¬(a = 3 ∧ b = 4 ∧ e = 3)) :
+    5 ≤ b ∧ 11 ≤ a + b + e := by
+  have ha2 : 2 ≤ a := Nat.gt_of_not_le ha1
+  have he2 : 2 ≤ e := Nat.gt_of_not_le he1
+  have hba' : a + 1 ≤ b := Nat.gt_of_not_le hba
+  have hbe' : e + 1 ≤ b := Nat.gt_of_not_le hbe
+  have hsum6 : 6 ≤ a + e := by
+    if h1 : a = 2 then
+      if he3 : e ≤ 3 then exact False.elim (h23 ⟨h1, he3⟩)
+      else
+        have he4 : 4 ≤ e := Nat.gt_of_not_le he3
+        omega
+    else if h2 : e = 2 then
+      if ha3 : a ≤ 3 then exact False.elim (h32 ⟨ha3, h2⟩)
+      else
+        have ha4 : 4 ≤ a := Nat.gt_of_not_le ha3
+        omega
+    else
+      omega
+  have hb5 : 5 ≤ b := by
+    if ha4 : 4 ≤ a then omega
+    else if he4 : 4 ≤ e then omega
+    else if h1 : a = 2 then
+      have he3 : e ≤ 3 := by omega
+      exact False.elim (h23 ⟨h1, he3⟩)
+    else if h2 : e = 2 then
+      have ha3 : a ≤ 3 := by omega
+      exact False.elim (h32 ⟨ha3, h2⟩)
+    else
+      have ha3 : a = 3 := by omega
+      have he3 : e = 3 := by omega
+      if hb4 : b = 4 then exact False.elim (h343 ⟨ha3, hb4, he3⟩)
+      else omega
+  exact ⟨hb5, by omega⟩
+
 end TransposeDegradability
